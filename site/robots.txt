@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://drtahasiddikui.netlify.app/sitemap.xml
