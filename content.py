@@ -78,26 +78,31 @@ SERVICES = [
   t("stains stay after a cleaning and the colour bothers you.", "temizlikten sonra da lekeler kalıyorsa ve renk sizi rahatsız ediyorsa.")),
 ]
 
-ABOUT = t([
- "I'm a general dentist based in Istanbul. I see patients in Şişli, and I speak English, Hindi, Urdu and Turkish.",
- "I studied dentistry in India, at Ramaiah University of Applied Sciences in Bengaluru, and completed my internship there in 2025. Working in a teaching hospital meant seeing a bit of everything: root canals, fillings, gum treatment, minor surgery, dentures and children's dentistry.",
- "After that I did a fellowship in implantology, also in India. It changed how I plan treatment. I learned to look at the whole mouth and the whole person before deciding what to do with one tooth.",
- "I have also worked on research into cleft palate surgery, looking at how children's speech turns out after repair. It taught me to ask what the evidence really says, and to say so when the answer is not clear.",
- "Then I moved to Istanbul, and learned what it is like to explain a problem in a language you are still learning. Describing pain is hard enough in your own language. If English, Hindi, Urdu or Turkish is easier for you, use it.",
- "When you come in, I will show you what I see, tell you your options, including leaving things alone, and give you time to decide."],
- ["İstanbul'da yaşayan bir genel diş hekimiyim. Hastalarımı Şişli'de görüyorum; İngilizce, Hintçe, Urduca ve Türkçe konuşuyorum.",
- "Diş hekimliğini Hindistan'da, Bengaluru'daki Ramaiah Uygulamalı Bilimler Üniversitesi'nde okudum ve stajımı 2025'te orada tamamladım. Eğitim hastanesinde çalışmak her şeyden biraz görmek demekti: kanal tedavisi, dolgu, diş eti tedavisi, küçük cerrahi işlemler, protez ve çocuk diş hekimliği.",
- "Ardından yine Hindistan'da implantoloji alanında bir fellowship programına katıldım. Tedavi planlama şeklimi değiştirdi. Tek bir diş için karar vermeden önce ağzın tamamına ve kişinin bütününe bakmayı öğrendim.",
- "Yarık damak cerrahisi üzerine, onarımdan sonra çocukların konuşmasının nasıl geliştiğini inceleyen bir araştırmada da çalıştım. Bu bana kanıtların gerçekte ne söylediğini sormayı ve cevap net değilse bunu açıkça söylemeyi öğretti.",
- "Sonra İstanbul'a taşındım ve hâlâ öğrenmekte olduğunuz bir dilde derdinizi anlatmanın nasıl bir şey olduğunu gördüm. Ağrıyı anlatmak kendi dilinizde bile zor. İngilizce, Hintçe, Urduca veya Türkçe, hangisi kolayınıza geliyorsa onu konuşun.",
- "Geldiğinizde ne gördüğümü gösterir, hiçbir şey yapmamak da dahil seçeneklerinizi anlatır ve karar vermeniz için size zaman tanırım."])
+ABOUT = t("""I'm a dentist in Istanbul, currently practising in Şişli. I see patients from all over the world, and many of them are from India, Pakistan and the wider South Asian community.
+## Where I trained
+I studied dentistry at M. S. Ramaiah University of Applied Sciences in Bengaluru, India, where I earned my Bachelor of Dental Surgery. Training in a busy teaching hospital meant seeing a bit of everything, from fillings and root canals to gum treatment, minor surgery and children's dentistry. I then completed an Advanced Implantology Fellowship, which taught me to look at the whole mouth, and the whole person, before deciding what to do with one tooth.
+## Research
+Research has been a big part of my training. In oral surgery, I studied cleft palate and voice modulation in children: how a child's speech develops after cleft repair. In oral pathology, I worked on the development of nanotechnology for the diagnosis of oral cancer, where earlier detection can make an enormous difference. I presented this work at national and international conferences, where it was awarded for academic excellence. It taught me to ask what the evidence really says, and to be honest with patients when the answer isn't clear.
+## Why language matters
+Moving to Istanbul showed me how hard it is to explain a problem in a language you're still learning. Describing pain is difficult enough in your own language. So whether Hindi, Urdu, English or Turkish is easiest for you, use it. I'll explain what I see, what your options are, including leaving things alone, and give you time to decide.
+## Outside the clinic
+When I'm not at work, you'll probably find me training: boxing, Muay Thai, Brazilian Jiu-Jitsu and wrestling. It keeps me disciplined, patient and calm under pressure, which turns out to be useful in dentistry too.""",
+"""İstanbul'da diş hekimiyim ve şu anda Şişli'de çalışıyorum. Dünyanın dört bir yanından hasta görüyorum; bunların birçoğu Hindistan, Pakistan ve daha geniş Güney Asya topluluğundan geliyor.
+## Eğitimim
+Diş hekimliğini Hindistan'ın Bengaluru şehrindeki M. S. Ramaiah Uygulamalı Bilimler Üniversitesi'nde okudum ve diş hekimliği lisans (BDS) derecemi orada aldım. Yoğun bir eğitim hastanesinde yetişmek, dolgu ve kanal tedavisinden diş eti tedavisine, küçük cerrahi işlemlerden çocuk diş hekimliğine kadar her şeyden biraz görmek demekti. Ardından İleri İmplantoloji Fellowship programını tamamladım; bu program bana tek bir diş için karar vermeden önce ağzın tamamına ve kişinin bütününe bakmayı öğretti.
+## Araştırma
+Araştırma, eğitimimin önemli bir parçası oldu. Ağız cerrahisi alanında yarık damak ve çocuklarda ses modülasyonunu, yani yarık onarımından sonra çocuğun konuşmasının nasıl geliştiğini inceledim. Oral patoloji alanında ise ağız kanserinin tanısı için nanoteknoloji geliştirilmesi üzerine çalıştım; bu hastalıkta erken teşhis çok büyük fark yaratabilir. Bu çalışmaları ulusal ve uluslararası kongrelerde sundum ve akademik başarı ödülüne layık görüldüler. Bu süreç bana kanıtların gerçekte ne söylediğini sormayı ve cevap net olmadığında hastalarıma bunu dürüstçe söylemeyi öğretti.
+## Dil neden önemli
+İstanbul'a taşınmak, hâlâ öğrenmekte olduğunuz bir dilde derdinizi anlatmanın ne kadar zor olduğunu gösterdi. Ağrıyı anlatmak kendi dilinizde bile yeterince zor. Bu yüzden Hintçe, Urduca, İngilizce veya Türkçe, hangisi kolayınıza geliyorsa onu konuşun. Ne gördüğümü ve hiçbir şey yapmamak da dahil seçeneklerinizi anlatır, karar vermeniz için size zaman tanırım.
+## Klinik dışında
+İşte olmadığım zamanlarda büyük ihtimalle antrenmandayım: boks, Muay Thai, Brazilian Jiu-Jitsu ve güreş. Bu sporlar beni disiplinli, sabırlı ve baskı altında sakin tutuyor; bunun diş hekimliğinde de işe yaradığı ortaya çıktı.""")
 
 ABOUT_FACTS = [
  (t("Work", "Çalışma alanı"), t("General dentistry", "Genel diş hekimliği")),
  (t("Where", "Yer"), t("Şişli, Istanbul", "Şişli, İstanbul")),
  (t("Languages", "Diller"), t("English, Hindi, Urdu, Turkish", "İngilizce, Hintçe, Urduca, Türkçe")),
  (t("Degree", "Eğitim"), t("Bachelor of Dental Surgery (BDS), Bengaluru, India", "Diş hekimliği lisansı (BDS), Bengaluru, Hindistan")),
- (t("Further training", "Ek eğitim"), t("Fellowship in implantology, India", "İmplantoloji fellowship programı, Hindistan")),
+ (t("Further training", "Ek eğitim"), t("Advanced Implantology Fellowship", "İleri İmplantoloji Fellowship programı")),
 ]
 
 # ---- BLOG: slug pair, question, teaser, body (mini markup), sources ----
@@ -325,6 +330,8 @@ Yüzeyi ovarak çalışır, dolayısıyla dişin kendi rengini açamaz. Güvenli
 LANG_FAQ = [
  (t("Is there an Indian-trained dentist in Istanbul?", "İstanbul'da Hindistan'da eğitim almış bir diş hekimi var mı?"),
   t("Yes. I studied dentistry in Bengaluru, India, and did a fellowship in implantology there. I now see patients in Şişli, on the European side of Istanbul.", "Evet. Diş hekimliğini Hindistan'ın Bengaluru şehrinde okudum ve orada implantoloji fellowship programına katıldım. Şimdi İstanbul'un Avrupa yakasında, Şişli'de hasta görüyorum.")),
+ (t("Which languages do you speak?", "Hangi dilleri konuşuyorsunuz?"),
+  t("English, Hindi, Urdu and Turkish. Use whichever is easiest for you to describe what is wrong.", "İngilizce, Hintçe, Urduca ve Türkçe. Sorununuzu hangisiyle daha kolay anlatıyorsanız onu kullanın.")),
  (t("Can I have the whole appointment in Hindi or Urdu?", "Randevunun tamamı Hintçe veya Urduca olabilir mi?"),
   t("Yes. I can take your history, explain the examination and go through your options in Hindi, Urdu, English or Turkish.", "Evet. Öykünüzü almayı, muayeneyi açıklamayı ve seçenekleri anlatmayı Hintçe, Urduca, İngilizce veya Türkçe yapabilirim.")),
  (t("I am a student or new in Istanbul. What should I bring?", "Öğrenciyim ya da İstanbul'da yeniyim. Yanımda ne getirmeliyim?"),
@@ -336,26 +343,26 @@ HI = ("हिन्दी बोलने वाले डेंटिस्ट,
 UR = ("استنبول میں اردو بولنے والے ڈینٹسٹ", ["السلام علیکم، میں ڈاکٹر طہٰ ہوں۔ میں نے بھارت کے شہر بنگلورو سے ڈینٹسٹری کی تعلیم حاصل کی ہے اور اب استنبول کے علاقے شیشلی میں مریض دیکھتا ہوں۔", "دانت میں درد ہو، مسوڑھوں سے خون آتا ہو یا صرف معائنہ کروانا ہو، آپ اپنی بات اردو میں بتا سکتے ہیں۔ میں معائنہ اور علاج کے راستے بھی اردو میں سمجھاؤں گا۔"])
 
 PRIVACY = t("""## Who is responsible
-Dr Taha Sıddıkuı, Istanbul, is the data controller for enquiries sent through this website. Contact: WhatsApp +90 546 908 54 74.
+Dr Taha Sıddıkuı, Istanbul, is the data controller for appointment messages sent from this website. Contact: WhatsApp +90 546 908 54 74.
 ## What is collected
-Your name, phone number, preferred language and time, the type of problem you choose, and anything you write in the message. The type of problem is health information, so the form asks for your explicit consent. Please do not send ID numbers, X-rays or detailed medical records through the form.
+This website has no forms and does not collect your details itself. When you tap "Book an appointment", WhatsApp opens with a short greeting, and you decide what to send. That is usually your name, your phone number and what is bothering you. What is bothering you is health information, so please send only what is needed to arrange a visit, and no ID numbers, X-rays or detailed medical records.
 ## Why
-Only to answer your enquiry and arrange an appointment. It is not used for advertising.
+Only to answer your message and arrange an appointment. It is not used for advertising.
 ## Where it goes
-The form is handled by Netlify, the company that hosts this website, and is stored on its servers outside Türkiye. If you prefer not to use it, you can ask for an appointment by phone. WhatsApp messages are covered by WhatsApp's own terms. Fonts on this site load from Google, which receives your IP address when they do.
+Messages are sent and kept through WhatsApp, which is covered by WhatsApp's own terms and may store data outside Türkiye. This website is hosted by Netlify. Fonts on this site load from Google, which receives your IP address when they do.
 ## How long
-Only as long as needed to deal with your enquiry. You can ask for it to be deleted at any time.
+Only as long as needed to deal with your message. You can ask for it to be deleted at any time.
 ## Your rights
 Under Article 11 of the Turkish Personal Data Protection Law (KVKK, No. 6698) you can ask what is held about you, have it corrected or deleted, withdraw your consent, and object to its use. You can also complain to the Personal Data Protection Authority.""",
 """## Veri sorumlusu
-Bu web sitesi üzerinden gönderilen talepler için veri sorumlusu Dr Taha Sıddıkuı, İstanbul'dur. İletişim: WhatsApp +90 546 908 54 74.
+Bu web sitesinden gönderilen randevu mesajları için veri sorumlusu Dr Taha Sıddıkuı, İstanbul'dur. İletişim: WhatsApp +90 546 908 54 74.
 ## Hangi veriler toplanır
-Adınız, telefon numaranız, tercih ettiğiniz dil ve zaman, seçtiğiniz sorun türü ve mesajınıza yazdıklarınız. Sorun türü sağlık verisidir; bu nedenle form açık rızanızı ister. Lütfen formdan kimlik numarası, röntgen veya ayrıntılı sağlık kaydı göndermeyin.
+Bu sitede form yoktur ve site bilgilerinizi kendisi toplamaz. "Randevu alın" düğmesine dokunduğunuzda WhatsApp kısa bir selamlama mesajıyla açılır; ne göndereceğinize siz karar verirsiniz. Bu genellikle adınız, telefon numaranız ve sizi rahatsız eden sorundur. Sorununuz sağlık verisidir; lütfen yalnızca randevu ayarlamak için gerekeni gönderin, kimlik numarası, röntgen veya ayrıntılı sağlık kaydı göndermeyin.
 ## Amaç
-Yalnızca talebinizi yanıtlamak ve randevu ayarlamak. Reklam amacıyla kullanılmaz.
+Yalnızca mesajınızı yanıtlamak ve randevu ayarlamak. Reklam amacıyla kullanılmaz.
 ## Veriler nereye gider
-Form, bu siteyi barındıran Netlify tarafından işlenir ve Türkiye dışındaki sunucularda saklanır. Kullanmak istemezseniz telefonla randevu isteyebilirsiniz. WhatsApp mesajları WhatsApp'ın kendi koşullarına tabidir. Sitedeki yazı tipleri Google'dan yüklenir ve bu sırada IP adresiniz Google'a iletilir.
+Mesajlar WhatsApp üzerinden gönderilir ve saklanır; WhatsApp'ın kendi koşullarına tabidir ve veriler Türkiye dışında saklanabilir. Bu site Netlify tarafından barındırılır. Sitedeki yazı tipleri Google'dan yüklenir ve bu sırada IP adresiniz Google'a iletilir.
 ## Saklama süresi
-Yalnızca talebinizle ilgilenmek için gereken süre boyunca. Dilediğiniz zaman silinmesini isteyebilirsiniz.
+Yalnızca mesajınızla ilgilenmek için gereken süre boyunca. Dilediğiniz zaman silinmesini isteyebilirsiniz.
 ## Haklarınız
 6698 sayılı KVKK'nın 11. maddesi kapsamında hakkınızda hangi verilerin tutulduğunu öğrenebilir, düzeltilmesini veya silinmesini isteyebilir, rızanızı geri çekebilir ve kullanımına itiraz edebilirsiniz. Kişisel Verileri Koruma Kurumu'na şikâyette de bulunabilirsiniz.""")

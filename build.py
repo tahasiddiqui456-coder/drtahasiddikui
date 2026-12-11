@@ -5,13 +5,11 @@ import extra, art; extra.apply(POSTS)
 ROOT = os.path.dirname(os.path.abspath(__file__)); OUT = ROOT + "/site"; PRE = ROOT + "/preview"
 e = html.escape
 PREVIEW = False
-PREVIEW_NOTE = {L: f'<p class="sent" role="status" hidden>{x}</p>' for L, x in t("Preview only: nothing was sent. On the live site this goes to your enquiries.", "Yalnızca önizleme: hiçbir şey gönderilmedi.").items()}
 
 PATHS = {
  "home": t("/", "/tr/"), "dentistry": t("/general-dentistry/", "/tr/genel-dis-hekimligi/"),
  "about": t("/about/", "/tr/hakkimda/"), "languages": t("/hindi-urdu-speaking-dentist-istanbul/", "/tr/hintce-urduca-konusan-dis-hekimi-istanbul/"),
- "blog": t("/blog/", "/tr/blog/"), "contact": t("/appointment/", "/tr/randevu/"),
- "privacy": t("/privacy/", "/tr/gizlilik/"), "thanks": t("/thank-you/", "/tr/tesekkurler/")}
+ "blog": t("/blog/", "/tr/blog/"), "privacy": t("/privacy/", "/tr/gizlilik/")}
 for p in POSTS: PATHS["post-" + p["id"]] = t(f"/blog/{p['slug']['en']}/", f"/tr/blog/{p['slug']['tr']}/")
 
 def u(key, L, anchor=""):
@@ -45,15 +43,15 @@ def boxes(L, full):
 
 def cta(L):
     return f'''<section class="band cta"><div class="in"><h2>{t("Tell us what's bothering you.","Sizi neyin rahatsız ettiğini bize anlatın.")[L]}</h2>
-<p class="acts"><a class="btn" href="{u("contact",L)}">{t("Ask for an appointment","Randevu isteyin")[L]}</a> <a class="btn line" href="{wal(L)}" target="_blank" rel="noopener">WhatsApp</a></p></div></section>'''
+<p class="acts"><a class="btn" href="{wal(L)}" target="_blank" rel="noopener">{t("Book an appointment","Randevu alın")[L]}</a></p></div></section>'''
 
 def home(L):
     bl = "".join(f'<li><a href="{u("post-"+p["id"],L)}">{e(p["q"][L])}</a></li>' for p in POSTS[:4])
     return f'''<section class="slider" aria-roledescription="carousel" aria-label="{t("Highlights","Öne çıkanlar")[L]}"><div class="track" tabindex="0">
 <div class="slide"><h1>{t("One stop for all your dental problems","Tüm diş sorunlarınız için tek adres")[L]}</h1><p>{t("From check-ups and fillings to root canals, implants and braces, your care is planned in one place in Şişli, Istanbul.","Muayene ve dolgudan kanal tedavisi, implant ve diş teline kadar tedaviniz İstanbul, Şişli'de tek bir yerde planlanır.")[L]}</p><a class="btn" href="{u("dentistry",L)}">{t("See treatments","Tedavileri görün")[L]}</a>{art.one_stop(L)}</div>
-<div class="slide s2"><h2>{t("Waiting until you go back home?","Memlekete dönmeyi mi bekliyorsunuz?")[L]}</h2><p>{t("A small cavity can become a root canal while you wait for your next trip. Get it checked now, while treatment may still be simple.","Küçük bir çürük, bir sonraki yolculuğunuzu beklerken kanal tedavisi gerektirebilir. Tedavi henüz basit olabilecekken şimdi kontrol ettirin.")[L]}</p><a class="btn" href="{u("contact",L)}">{t("Ask for an appointment","Randevu isteyin")[L]}</a>{art.delay(L)}</div></div>
+<div class="slide s2"><h2>{t("Waiting until you go back home?","Memlekete dönmeyi mi bekliyorsunuz?")[L]}</h2><p>{t("A small cavity can become a root canal while you wait for your next trip. Get it checked now, while treatment may still be simple.","Küçük bir çürük, bir sonraki yolculuğunuzu beklerken kanal tedavisi gerektirebilir. Tedavi henüz basit olabilecekken şimdi kontrol ettirin.")[L]}</p><a class="btn" href="{wal(L)}" target="_blank" rel="noopener">{t("Book an appointment","Randevu alın")[L]}</a>{art.delay(L)}</div></div>
 <div class="ctl"><button type="button" data-d="-1" aria-label="{t("Previous slide","Önceki")[L]}"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span class="dots"><i class="on"></i><i></i></span><button type="button" data-d="1" aria-label="{t("Next slide","Sonraki")[L]}"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></section>
-<section class="band"><div class="in two"><h2>{NAME}</h2><div><p class="lede">{t("I'm a dentist in Istanbul, with an emphasis on careful diagnosis and clear treatment planning. Each first visit begins with a thorough examination, followed by a discussion of the options suited to your needs. Consultations are available in English, Hindi, Urdu and Turkish.","İstanbul'da diş hekimiyim; özenli tanıya ve anlaşılır tedavi planlamasına önem veriyorum. İlk randevu kapsamlı bir muayeneyle başlar, ardından ihtiyaçlarınıza uygun seçenekler birlikte değerlendirilir. Görüşmeler Türkçe, İngilizce, Hintçe ve Urduca yapılabilir.")[L]}</p><p><a href="{u("about",L)}">{t("More about me","Hakkımda daha fazlası")[L]}</a></p></div></div></section>
+<section class="band"><div class="in two"><h2>{NAME}</h2><div><p class="lede">{t("A dentist in Istanbul, with an emphasis on careful diagnosis and clear treatment planning. Each first visit begins with a thorough examination, followed by a discussion of the options suited to your needs. Consultations are available in English, Hindi, Urdu and Turkish.","İstanbul'da bir diş hekimi; özenli tanıya ve anlaşılır tedavi planlamasına önem veriyor. İlk randevu kapsamlı bir muayeneyle başlar, ardından ihtiyaçlarınıza uygun seçenekler birlikte değerlendirilir. Görüşmeler Türkçe, İngilizce, Hintçe ve Urduca yapılabilir.")[L]}</p><p><a href="{u("about",L)}">{t("More about me","Hakkımda daha fazlası")[L]}</a></p></div></div></section>
 <section class="band soft"><div class="in"><div class="head"><h2>{t("Treatments","Tedaviler")[L]}</h2><p>{t("Tap a treatment to read about it.","Okumak için bir tedaviye dokunun.")[L]}</p></div>{boxes(L, False)}</div></section>
 <section class="band"><div class="in"><div class="head"><h2>{t("Questions patients ask","Hastaların sorduğu sorular")[L]}</h2><p><a href="{u("blog",L)}">{t("All questions","Tüm sorular")[L]}</a></p></div><ul class="qs">{bl}</ul></div></section>{cta(L)}'''
 
@@ -64,7 +62,7 @@ def dentistry(L):
 def about(L):
     f = "".join(f"<div><dt>{e(a[L])}</dt><dd>{e(b[L])}</dd></div>" for a, b in ABOUT_FACTS)
     return f'''<section class="band top"><div class="in"><h1>{t("About Dr Taha Sıddıkuı","Dr Taha Sıddıkuı hakkında")[L]}</h1></div></section>
-<section class="band"><div class="in two rev"><div class="prose">{"".join(f"<p>{e(x)}</p>" for x in ABOUT[L])}</div><dl class="facts">{f}</dl></div></section>{cta(L)}'''
+<section class="band"><div class="in two rev"><div class="prose">{md(ABOUT[L])}</div><dl class="facts">{f}</dl></div></section>{cta(L)}'''
 
 def languages(L):
     fq = "".join(f"<article><h2>{e(q[L])}</h2><div><p>{e(a[L])}</p></div></article>" for q, a in LANG_FAQ)
@@ -86,30 +84,11 @@ def post(p, L):
 <div class="band"><div class="in two rev"><div class="prose">{md(p["b"][L])}<p class="note">{t("This is general information. It cannot replace an examination.","Bu genel bir bilgilendirmedir. Muayenenin yerini tutmaz.")[L]}</p></div>
 <aside><h2>{t("Sources","Kaynaklar")[L]}</h2><ul>{src}</ul><h2>{t("Read next","Sıradaki sorular")[L]}</h2><ul>{mo}</ul></aside></div></div></article>{cta(L)}'''
 
-def contact(L):
-    opts = t(["My tooth hurts", "My gums bleed or swell", "Something broke", "I'm missing a tooth", "I want a check-up or cleaning", "I want straighter or whiter teeth", "Something else"],
-             ["Dişim ağrıyor", "Diş etim kanıyor veya şişiyor", "Bir şey kırıldı", "Dişim eksik", "Muayene veya temizlik istiyorum", "Daha düzgün veya beyaz diş istiyorum", "Başka bir şey"])[L]
-    r = "".join(f'<label class="pick"><input type="radio" name="problem" value="{e(o)}" required><span>{e(o)}</span></label>' for o in opts)
-    langs = "".join(f"<option>{g[0]}</option>" for g in (GREET if L == "en" else GREET[::-1]))
-    return f'''<section class="band top"><div class="in"><h1>{t("What is bothering you?","Sizi ne rahatsız ediyor?")[L]}</h1><p class="lede">{t("This is a request, not a confirmed booking. We will reply with possible times in Şişli.","Bu bir taleptir, kesinleşmiş randevu değildir. Şişli'deki uygun saatlerle size dönüş yapacağız.")[L]}</p></div></section>
-<section class="band"><div class="in two rev"><form name="enquiry-{L}" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="{u("thanks",L)}">
-<input type="hidden" name="form-name" value="enquiry-{L}"><p class="hp"><label>Leave empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-<fieldset><legend>{t("Choose the closest one","En yakın olanı seçin")[L]}</legend><div class="picks">{r}</div></fieldset>
-<label for="n-{L}">{t("Your name","Adınız")[L]}<input id="n-{L}" name="name" required autocomplete="name"></label>
-<label for="p-{L}">{t("Phone or WhatsApp, with country code","Telefon veya WhatsApp, ülke koduyla")[L]}<input id="p-{L}" name="phone" type="tel" required autocomplete="tel" placeholder="+90"></label>
-<label for="l-{L}">{t("Language you prefer","Tercih ettiğiniz dil")[L]}<select id="l-{L}" name="language">{langs}</select></label>
-<label for="w-{L}">{t("Days or times that suit you (optional)","Size uygun gün veya saatler (isteğe bağlı)")[L]}<input id="w-{L}" name="when"></label>
-<label for="m-{L}">{t("Anything else (optional)","Eklemek istedikleriniz (isteğe bağlı)")[L]}<textarea id="m-{L}" name="message" rows="4"></textarea></label>
-<label class="ok"><input type="checkbox" name="consent" value="yes" required><span>{t("I have read the","")[L]} <a href="{u("privacy",L)}">{t("privacy notice","Aydınlatma metnini")[L]}</a> {t("and give my explicit consent to my details, including health information, being used to answer this enquiry and stored outside Türkiye.","okudum; sağlık verilerim dahil bilgilerimin bu talebi yanıtlamak için işlenmesine ve yurt dışında saklanmasına açık rıza veriyorum.")[L]}</span></label>
-<button class="btn">{t("Send request","Talebi gönder")[L]}</button>{PREVIEW_NOTE[L] if PREVIEW else ""}</form>
-<aside><h2>WhatsApp</h2><p><a href="{wal(L)}" target="_blank" rel="noopener">{PHONE_SHOW}</a></p><h2>{t("Where","Yer")[L]}</h2><p>{t("Şişli, Istanbul. We will send the exact address once a time is agreed.","Şişli, İstanbul. Saati kararlaştırınca tam adresi göndereceğiz.")[L]}</p>
-<h2>{t("If it is an emergency","Acil durumda")[L]}</h2><p>{t("Do not wait for a reply. With spreading swelling, trouble breathing or swallowing, or bleeding that will not stop, call 112 or go to an emergency department.","Yanıt beklemeyin. Yayılan şişlik, nefes alma veya yutma güçlüğü ya da durmayan kanama varsa 112'yi arayın veya acil servise gidin.")[L]}</p></aside></div></section>'''
-
 def simple(h, body): return f'<section class="band top"><div class="in"><h1>{h}</h1></div></section><section class="band"><div class="in prose">{body}</div></section>'
 
 def pages(L):
     P = [("home", t("Indian-Trained Dentist in Istanbul | Dr Taha Sıddıkuı", "Şişli Diş Hekimi Dr Taha Sıddıkuı | İstanbul")[L],
-      t("General dentist in Şişli, Istanbul, trained in India. Appointments in English, Hindi, Urdu and Turkish. Read about treatments or send an enquiry.", "Şişli, İstanbul'da genel diş hekimi. İngilizce, Hintçe, Urduca ve Türkçe randevu. Tedaviler hakkında bilgi alın veya talep gönderin.")[L], home(L)),
+      t("General dentist in Şişli, Istanbul, trained in India. Appointments in English, Hindi, Urdu and Turkish. Read about treatments or book on WhatsApp.", "Şişli, İstanbul'da genel diş hekimi. İngilizce, Hintçe, Urduca ve Türkçe randevu. Tedaviler hakkında bilgi alın veya WhatsApp'tan randevu alın.")[L], home(L)),
      ("dentistry", t("General Dentistry in Şişli, Istanbul | Dr Taha Sıddıkuı", "Genel Diş Hekimliği, Şişli | Dr Taha Sıddıkuı")[L],
       t("Root canals, fillings, cleaning, implants, veneers, whitening, braces and Invisalign, explained simply by an English, Hindi and Urdu speaking dentist.", "Kanal tedavisi, dolgu, diş taşı temizliği, implant, lamine, beyazlatma, diş teli ve Invisalign hakkında sade bilgiler.")[L], dentistry(L)),
      ("about", t("About Dr Taha Sıddıkuı, Dentist in Istanbul", "Dr Taha Sıddıkuı Hakkında | Diş Hekimi, İstanbul")[L],
@@ -118,10 +97,7 @@ def pages(L):
       t("Looking for an Indian dentist or a Hindi or Urdu speaking dentist in Istanbul? Dr Taha Sıddıkuı trained in India and sees patients in Şişli.", "İstanbul'da Hintçe veya Urduca konuşan diş hekimi mi arıyorsunuz? Dr Taha Sıddıkuı Hindistan'da eğitim aldı ve Şişli'de hasta görüyor.")[L], languages(L)),
      ("blog", t("Dental Questions Answered | Dr Taha Sıddıkuı", "Diş Sağlığı Soruları ve Cevapları | Dr Taha Sıddıkuı")[L],
       t("Short, clear answers to the dental questions patients really ask, from toothache that vanishes to whether cleaning loosens teeth.", "Kendiliğinden geçen diş ağrısından temizliğin dişleri sallayıp sallamadığına, hastaların gerçekten sorduğu sorulara kısa cevaplar.")[L], blog(L)),
-     ("contact", t("Dentist Appointment in Şişli, Istanbul | Dr Taha Sıddıkuı", "Randevu Talebi, Şişli | Dr Taha Sıddıkuı")[L],
-      t("Ask for a dental appointment in Şişli, Istanbul, in English, Hindi, Urdu or Turkish.", "Şişli, İstanbul'da İngilizce, Hintçe, Urduca veya Türkçe diş hekimi randevusu isteyin.")[L], contact(L)),
-     ("privacy", t("Privacy Notice | Dr Taha Sıddıkuı", "KVKK Aydınlatma Metni | Dr Taha Sıddıkuı")[L], t("How enquiries sent through this website are handled.", "Bu site üzerinden gönderilen taleplerin nasıl işlendiği.")[L], simple(t("Privacy notice", "KVKK aydınlatma metni")[L], md(PRIVACY[L]))),
-     ("thanks", t("Request sent | Dr Taha Sıddıkuı", "Talep gönderildi | Dr Taha Sıddıkuı")[L], "", simple(t("Thank you, your request was sent", "Teşekkürler, talebiniz gönderildi")[L], f'<p>{t("We will contact you on the number you gave.", "Verdiğiniz numaradan size ulaşacağız.")[L]}</p><p><a href="{u("blog",L)}">{t("Read the questions patients ask","Hastaların sorduğu soruları okuyun")[L]}</a></p>'))]
+     ("privacy", t("Privacy Notice | Dr Taha Sıddıkuı", "KVKK Aydınlatma Metni | Dr Taha Sıddıkuı")[L], t("How appointment messages sent from this website are handled.", "Bu siteden gönderilen randevu mesajlarının nasıl işlendiği.")[L], simple(t("Privacy notice", "KVKK aydınlatma metni")[L], md(PRIVACY[L])))]
     for p in POSTS: P.append(("post-" + p["id"], p["q"][L] + (" | Dr Taha" if len(p["q"][L]) < 58 else ""), p["d"][L], post(p, L)))
     return P
 
@@ -159,7 +135,7 @@ shutil.rmtree(OUT, ignore_errors=True); os.makedirs(OUT)
 smap = []
 for L in ("en", "tr"):
     for key, title, desc, body in pages(L):
-        url = SITE + PATHS[key][L]; hide = key == "thanks"
+        url = SITE + PATHS[key][L]; hide = False
         alt = "".join(f'<link rel="alternate" hreflang="{x}" href="{SITE}{PATHS[key][y]}">' for x, y in (("en", "en"), ("tr", "tr"), ("x-default", "en")))
         write(OUT + PATHS[key][L] + "index.html", f'''<!DOCTYPE html>
 <html lang="{L}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(title)}</title>
@@ -181,12 +157,10 @@ write(OUT + "/netlify.toml", '[build]\n  publish = "."\n[[headers]]\n  for = "/*
 PREVIEW = True
 views = "".join(f'<div data-view id="{L}-{k}" lang="{L}" data-title="{e(ti)}"{"" if (L, k) == ("en", "home") else " hidden"}>{shell(k, L, b)}</div>' for L in ("en", "tr") for k, ti, _, b in pages(L))
 write(PRE + "/index.html", f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dr Taha Website Draft</title>
-<meta name="claude:search" content="Draft of a personal website for a general dentist in Istanbul, in English and Turkish. Visitors read about treatments, the dentist and common dental questions, and fill in an appointment request. White, light grey and navy, with a two-slide banner, icons and treatment boxes that open. Also: dental website, clinic landing page, dental blog.">
+<meta name="claude:search" content="Draft of a personal website for a general dentist in Istanbul, in English and Turkish. Visitors read about treatments, the dentist and common dental questions, and book an appointment on WhatsApp. White, light grey and navy, with a two-slide banner, icons and treatment boxes that open. Also: dental website, clinic landing page, dental blog.">
 {FONTS}<style>{CSS}</style></head><body>{views}<script>{{
 const vs=[...document.querySelectorAll('[data-view]')];
 const go=()=>{{const id=location.hash.slice(1)||'en-home',el=document.getElementById(id)||document.getElementById('en-home'),v=el.closest('[data-view]')||vs[0];
 vs.forEach(x=>x.hidden=x!==v);document.documentElement.lang=v.lang;if(el===v)scrollTo(0,0);else el.scrollIntoView()}};
-addEventListener('hashchange',go);go();{SLIDEJS}
-document.querySelectorAll('form').forEach(f=>f.addEventListener('submit',ev=>{{ev.preventDefault();f.querySelector('.sent').hidden=false}}));
-}}</script></body></html>''')
+addEventListener('hashchange',go);go();{SLIDEJS}}}</script></body></html>''')
 print(len(smap), "indexable pages")
