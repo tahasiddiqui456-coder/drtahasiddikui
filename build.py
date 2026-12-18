@@ -239,8 +239,8 @@ ErrorDocument 404 /404.html
   Header always set X-Content-Type-Options "nosniff"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   <FilesMatch "\\.html$">
-    Header add Link "</llms.txt>; rel=\\"describedby\\"; type=\\"text/plain\\""
-    Header add Link "<index.md>; rel=\\"alternate\\"; type=\\"text/markdown\\""
+    Header add Link '</llms.txt>; rel="describedby"; type="text/plain"'
+    Header add Link '<index.md>; rel="alternate"; type="text/markdown"'
     Header append Vary "Accept"
   </FilesMatch>
 </IfModule>
