@@ -20,7 +20,7 @@ Only to answer your message and arrange an appointment. It is not used for adver
 
 ## Where it goes
 
-Messages are sent and kept through WhatsApp, which is covered by WhatsApp's own terms and may store data outside Türkiye. This website is hosted by Netlify. Fonts on this site load from Google, which receives your IP address when they do.
+Messages are sent and kept through WhatsApp, which is covered by WhatsApp's own terms and may store data outside Türkiye. If you join the Daat ki Baat WhatsApp group, other members can see your phone number and anything you post there. This website is hosted by Hostinger. Fonts on this site load from Google, which receives your IP address when they do.
 
 ## How long
 

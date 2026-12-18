@@ -23,8 +23,8 @@ def one_stop(L):
     for k, i in enumerate(ring):
         a = math.radians(-157.5 + 45 * k); x, y = 310 + 235 * math.cos(a), 170 + 122 * math.sin(a)
         g += f'<g transform="translate({x:.0f} {y:.0f})"><circle class="disc" r="41"/><g class="ic" transform="translate(-24 -24) scale(.75)">{ICON[i]}</g></g>'
-    return f'''<svg class="art" viewBox="20 0 580 340" aria-hidden="true"><defs><linearGradient id="enamel-{L}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d4dbe6"/></linearGradient></defs>
-<ellipse cx="310" cy="272" rx="74" ry="9" fill="#1e3163" opacity=".14"/><g transform="translate(182 42) scale(4)"><path d="{T}" fill="url(#enamel-{L})"/><path d="M18 19c-3 2-4 6-3 10" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></g>{g}</svg>'''
+    return f'''<svg class="art" viewBox="20 0 580 340" aria-hidden="true"><defs><linearGradient id="enamel-{L}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#dddddd"/></linearGradient></defs>
+<ellipse cx="310" cy="272" rx="74" ry="9" fill="#111" opacity=".14"/><g transform="translate(182 42) scale(4)"><path d="{T}" fill="url(#enamel-{L})"/><path d="M18 19c-3 2-4 6-3 10" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></g>{g}</svg>'''
 
 def delay(L):
     lab = {"en": ["Today", "Months later", "Left too long"], "tr": ["Bugün", "Aylar sonra", "Çok beklenirse"]}[L]
@@ -33,7 +33,7 @@ def delay(L):
            '<path d="M22 14.300c4 1.200 6 2.700 10 2.700s6-1.500 10-2.700c1 9-2 18-10 18s-11-9-10-18z"/>']
     g = ""
     for k in range(3):
-        hot = "#c8544a" if k == 2 else "#e6a9a2"
-        g += f'''<g transform="translate({k*200+12} 34) scale(2.8)"><path d="{T}" fill="#fff" stroke="#1e3163" stroke-width=".9"/><path d="M26 31c0-3 12-3 12 0 1 3 4 8 5 14-4-4-5-10-11-10s-7 6-11 10c1-6 4-11 5-14z" fill="{hot}"/><g fill="#4a3a36">{cav[k]}</g></g><text x="{k*200+102}" y="218" text-anchor="middle">{lab[k]}</text>'''
-        if k < 2: g += f'<path d="M{k*200+178} 118h42m-9-8l9 8-9 8" fill="none" stroke="#1e3163" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"/>'
+        hot = "#555" if k == 2 else "#bbbbbb"
+        g += f'''<g transform="translate({k*200+12} 34) scale(2.8)"><path d="{T}" fill="#fff" stroke="#111" stroke-width=".9"/><path d="M26 31c0-3 12-3 12 0 1 3 4 8 5 14-4-4-5-10-11-10s-7 6-11 10c1-6 4-11 5-14z" fill="{hot}"/><g fill="#333">{cav[k]}</g></g><text x="{k*200+102}" y="218" text-anchor="middle">{lab[k]}</text>'''
+        if k < 2: g += f'<path d="M{k*200+178} 118h42m-9-8l9 8-9 8" fill="none" stroke="#111" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"/>'
     return f'<svg class="art" viewBox="10 40 585 200" role="img" aria-label="{", ".join(lab)}">{g}</svg>'

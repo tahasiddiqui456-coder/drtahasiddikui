@@ -20,7 +20,7 @@ Yalnızca mesajınızı yanıtlamak ve randevu ayarlamak. Reklam amacıyla kulla
 
 ## Veriler nereye gider
 
-Mesajlar WhatsApp üzerinden gönderilir ve saklanır; WhatsApp'ın kendi koşullarına tabidir ve veriler Türkiye dışında saklanabilir. Bu site Netlify tarafından barındırılır. Sitedeki yazı tipleri Google'dan yüklenir ve bu sırada IP adresiniz Google'a iletilir.
+Mesajlar WhatsApp üzerinden gönderilir ve saklanır; WhatsApp'ın kendi koşullarına tabidir ve veriler Türkiye dışında saklanabilir. Daat ki Baat WhatsApp grubuna katılırsanız, diğer üyeler telefon numaranızı ve orada paylaştıklarınızı görebilir. Bu site Hostinger tarafından barındırılır. Sitedeki yazı tipleri Google'dan yüklenir ve bu sırada IP adresiniz Google'a iletilir.
 
 ## Saklama süresi
 

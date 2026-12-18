@@ -20,6 +20,10 @@ Bana ulaşmanın en kolay yolu WhatsApp. Sizi neyin rahatsız ettiğini, adını
 
 Şişli, İstanbul. Bir zamanda anlaştığımızda tam adresi gönderirim.
 
+**WhatsApp grubu**
+
+[Daat ki Baat](https://chat.whatsapp.com/KpJVQaRMQepDSCza9AFBxH): diş sağlığı bilgileri, ipuçları ve sorularınıza cevaplar
+
 **Diller**
 
 İngilizce, Hintçe, Urduca, Türkçe

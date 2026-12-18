@@ -20,6 +20,10 @@ The easiest way to reach me is WhatsApp. Tell me what's bothering you, your name
 
 Şişli, Istanbul. I'll send the exact address once we agree on a time.
 
+**WhatsApp group**
+
+[Daat ki Baat](https://chat.whatsapp.com/KpJVQaRMQepDSCza9AFBxH): dental facts, tips and answers to your questions
+
 **Languages**
 
 English, Hindi, Urdu, Turkish

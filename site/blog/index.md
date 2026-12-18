@@ -62,6 +62,14 @@ Short answers to 200 questions patients ask, from a broken tooth to bleeding gum
 - [Fear and check-ups](https://drtahasiddikui.com/dental-problems/#fear-checkups)
 - [Being a patient in Istanbul](https://drtahasiddikui.com/dental-problems/#istanbul)
 
+## Join Daat ki Baat on WhatsApp
+
+Daat ki Baat is my WhatsApp group. I keep posting dental facts and tips there, and I answer your questions. It's free, and you can leave at any time.
+
+Other members of the group can see your phone number.
+
+[Join the group](https://chat.whatsapp.com/KpJVQaRMQepDSCza9AFBxH)
+
 ## Tell us what's bothering you.
 
 [Book an appointment](https://wa.me/905469085474?text=Hello%20Dr%20Taha%2C%20I%20would%20like%20to%20ask%20about%20an%20appointment.)

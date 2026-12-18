@@ -47,6 +47,9 @@ def cta(L):
     return f'''<section class="band cta"><div class="in"><h2>{t("Tell us what's bothering you.","Sizi neyin rahatsız ettiğini bize anlatın.")[L]}</h2>
 <p class="acts"><a class="btn" href="{wal(L)}" target="_blank" rel="noopener">{t("Book an appointment","Randevu alın")[L]}</a></p></div></section>'''
 
+def group(L):
+    return f'''<section class="band"><div class="in"><div class="join"><div><h2>{t("Join Daat ki Baat on WhatsApp","WhatsApp'ta Daat ki Baat grubuna katılın")[L]}</h2><p>{t("Daat ki Baat is my WhatsApp group. I keep posting dental facts and tips there, and I answer your questions. It's free, and you can leave at any time.","Daat ki Baat, WhatsApp grubum. Orada diş sağlığıyla ilgili bilgiler ve ipuçları paylaşıyor, sorularınızı yanıtlıyorum. Katılmak ücretsizdir ve istediğiniz zaman ayrılabilirsiniz.")[L]}</p><p class="small">{t("Other members of the group can see your phone number.","Gruptaki diğer üyeler telefon numaranızı görebilir.")[L]}</p></div><p class="acts"><a class="btn" href="{GROUP}" target="_blank" rel="noopener">{t("Join the group","Gruba katılın")[L]}</a></p></div></div></section>'''
+
 def home(L):
     bl = "".join(f'<li><a href="{u("post-"+p["id"],L)}">{e(p["q"][L])}</a></li>' for p in POSTS[:4])
     return f'''<section class="slider" aria-roledescription="carousel" aria-label="{t("Highlights","Öne çıkanlar")[L]}"><div class="track" tabindex="0">
@@ -55,7 +58,7 @@ def home(L):
 <div class="ctl"><button type="button" data-d="-1" aria-label="{t("Previous slide","Önceki")[L]}"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span class="dots"><i class="on"></i><i></i></span><button type="button" data-d="1" aria-label="{t("Next slide","Sonraki")[L]}"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></section>
 <section class="band"><div class="in two"><h2>{NAME}</h2><div><p class="lede">{t("A dentist in Istanbul, with an emphasis on careful diagnosis and clear treatment planning. Each first visit begins with a thorough examination, followed by a discussion of the options suited to your needs. Consultations are available in English, Hindi, Urdu and Turkish.","İstanbul'da bir diş hekimi; özenli tanıya ve anlaşılır tedavi planlamasına önem veriyor. İlk randevu kapsamlı bir muayeneyle başlar, ardından ihtiyaçlarınıza uygun seçenekler birlikte değerlendirilir. Görüşmeler Türkçe, İngilizce, Hintçe ve Urduca yapılabilir.")[L]}</p><p><a href="{u("about",L)}">{t("More about me","Hakkımda daha fazlası")[L]}</a></p></div></div></section>
 <section class="band soft"><div class="in"><div class="head"><h2>{t("Treatments","Tedaviler")[L]}</h2><p>{t("Tap a treatment to read about it.","Okumak için bir tedaviye dokunun.")[L]}</p></div>{boxes(L, False)}</div></section>
-<section class="band"><div class="in"><div class="head"><h2>{t("Questions patients ask","Hastaların sorduğu sorular")[L]}</h2><p><a href="{u("blog",L)}">{t("All questions","Tüm sorular")[L]}</a></p></div><ul class="qs">{bl}</ul></div></section>{cta(L)}'''
+<section class="band"><div class="in"><div class="head"><h2>{t("Questions patients ask","Hastaların sorduğu sorular")[L]}</h2><p><a href="{u("blog",L)}">{t("All questions","Tüm sorular")[L]}</a></p></div><ul class="qs">{bl}</ul></div></section>{group(L)}{cta(L)}'''
 
 def dentistry(L):
     return f'''<section class="band top"><div class="in"><h1>{t("General dentistry in Şişli, Istanbul","Şişli, İstanbul'da genel diş hekimliği")[L]}</h1><p class="lede">{t("Every treatment starts with an examination. What suits you depends on what we find, so use this page as a guide, not a diagnosis.","Her tedavi muayeneyle başlar. Size neyin uygun olduğu bulgulara bağlıdır; bu sayfa bir tanı değil, yol göstericidir.")[L]}</p></div></section>
@@ -71,13 +74,13 @@ def languages(L):
     def nat(x, c, d): return f'<div lang="{c}" dir="{d}" class="nat"><h2>{x[0]}</h2>{"".join(f"<p>{p}</p>" for p in x[1])}</div>'
     return f'''<section class="band top"><div class="in"><h1>{t("Hindi and Urdu speaking dentist in Istanbul","İstanbul'da Hintçe ve Urduca konuşan diş hekimi")[L]}</h1><p class="lede">{t("If you are from India or Pakistan and living, studying or staying in Istanbul, you can explain your problem in the language you think in. I trained in India and see patients in Şişli.","Hindistan veya Pakistan'dansanız ve İstanbul'da yaşıyor, okuyor ya da kalıyorsanız, sorununuzu düşündüğünüz dilde anlatabilirsiniz. Hindistan'da eğitim aldım ve Şişli'de hasta görüyorum.")[L]}</p></div></section>
 <div class="nats">{nat(HI,"hi","ltr")}{nat(UR,"ur","rtl")}</div>
-<section class="band"><div class="in list">{fq}</div></section>{cta(L)}'''
+<section class="band"><div class="in list">{fq}</div></section>{group(L)}{cta(L)}'''
 
 def blog(L):
     li = "".join(f'<li><a href="{u("post-"+p["id"],L)}">{e(p["q"][L])}</a><p>{e(p["d"][L])}</p></li>' for p in POSTS)
     return f'''<section class="band top"><div class="in"><h1>{t("Questions patients ask, answered","Hastaların sorduğu sorular ve cevapları")[L]}</h1><p class="lede">{t("The short answer first, then the reasons.","Önce kısa cevap, sonra nedenleri.")[L]}</p></div></section>
 <section class="band"><div class="in"><ul class="qs big">{li}</ul></div></section>
-<section class="band soft"><div class="in"><h2>{t("Common dental problems, answered","Sık görülen diş sorunları ve cevapları")[L]}</h2><p class="lede">{t("Short answers to 200 questions patients ask, from a broken tooth to bleeding gums. Choose a topic.","Kırık bir dişten kanayan diş etlerine, hastaların sorduğu 200 soruya kısa cevaplar. Bir konu seçin.")[L]}</p>{jump(L, True)}</div></section>{cta(L)}'''
+<section class="band soft"><div class="in"><h2>{t("Common dental problems, answered","Sık görülen diş sorunları ve cevapları")[L]}</h2><p class="lede">{t("Short answers to 200 questions patients ask, from a broken tooth to bleeding gums. Choose a topic.","Kırık bir dişten kanayan diş etlerine, hastaların sorduğu 200 soruya kısa cevaplar. Bir konu seçin.")[L]}</p>{jump(L, True)}</div></section>{group(L)}{cta(L)}'''
 
 def jump(L, away=False):
     href = (lambda g: u("problems", L, g["id"][L])) if away else (lambda g: "#" + aid(g["id"][L], L))
@@ -94,7 +97,7 @@ def problems(L):
             qs += f'<details class="qa" id="{aid("q"+str(n),L)}"><summary>{e(q[L])}</summary><div><p>{e(a[L])}</p>{m}</div></details>'
         out.append(f'<section class="pgrp" id="{aid(g["id"][L],L)}" aria-labelledby="{aid(g["id"][L],L)}-h"><h2 id="{aid(g["id"][L],L)}-h">{e(g["h"][L])}</h2>{qs}<p class="grpbook"><a href="{wal(L)}" target="_blank" rel="noopener">{t("Book an appointment on WhatsApp","WhatsApp\'tan randevu alın")[L]}</a></p></section>')
     return f'''<section class="band top"><div class="in"><p class="crumb"><a href="{u("blog",L)}">Blog</a></p><h1>{t("Common dental problems, answered","Sık görülen diş sorunları ve cevapları")[L]}</h1><p class="lede">{t("Find your problem and tap the question to read a short answer. This is general information and cannot replace an examination.","Sorununuzu bulun ve kısa cevabı okumak için soruya dokunun. Bu genel bir bilgilendirmedir ve muayenenin yerini tutmaz.")[L]}</p>{jump(L)}</div></section>
-<section class="band"><div class="in">{"".join(out)}</div></section>{cta(L)}'''
+<section class="band"><div class="in">{"".join(out)}</div></section>{group(L)}{cta(L)}'''
 
 def post(p, L):
     i = POSTS.index(p); more = [POSTS[(i + k) % len(POSTS)] for k in (1, 2, 3)]
@@ -110,6 +113,7 @@ def contact(L):
 <div><dt>WhatsApp</dt><dd><a href="{wal(L)}" target="_blank" rel="noopener">{PHONE_SHOW}</a></dd></div>
 <div><dt>{t("Phone","Telefon")[L]}</dt><dd><a href="tel:+{PHONE}">{PHONE_SHOW}</a></dd></div>
 <div><dt>{t("Where","Yer")[L]}</dt><dd>{t("Şişli, Istanbul. I'll send the exact address once we agree on a time.","Şişli, İstanbul. Bir zamanda anlaştığımızda tam adresi gönderirim.")[L]}</dd></div>
+<div><dt>{t("WhatsApp group","WhatsApp grubu")[L]}</dt><dd><a href="{GROUP}" target="_blank" rel="noopener">Daat ki Baat</a>: {t("dental facts, tips and answers to your questions","diş sağlığı bilgileri, ipuçları ve sorularınıza cevaplar")[L]}</dd></div>
 <div><dt>{t("Languages","Diller")[L]}</dt><dd>{t("English, Hindi, Urdu, Turkish","İngilizce, Hintçe, Urduca, Türkçe")[L]}</dd></div>
 </dl><p class="note">{t("For a medical emergency, such as swelling that is spreading or trouble breathing or swallowing, call 112.","Yayılan şişlik veya nefes alma ya da yutkunma güçlüğü gibi acil bir durumda 112'yi arayın.")[L]}</p></div></section>{cta(L)}'''
 
@@ -145,7 +149,7 @@ def shell(key, L, body):
     sec = "blog" if key.startswith("post-") or key == "problems" else key
     nav = "".join(f'<a href="{u(k,L)}"{" aria-current=page" if k == sec else ""}>{n[L]}</a>' for k, n in NAV)
     return f'''<header class="site"><div class="in"><a class="brand" href="{u("home",L)}">{NAME}</a><nav aria-label="{t("Main","Ana menü")[L]}">{nav}</nav><span class="sw" role="group" aria-label="Language / Dil"><a href="{u(key,"en")}" lang="en" hreflang="en" title="English"{" aria-current=true" if L=="en" else ""}>EN</a><a href="{u(key,"tr")}" lang="tr" hreflang="tr" title="Türkçe"{" aria-current=true" if L=="tr" else ""}>TR</a></span></div></header>
-<main>{body}</main><footer class="site"><div class="in"><div><b>{NAME}</b><br>{t("General dentist, Şişli, Istanbul","Genel diş hekimi, Şişli, İstanbul")[L]}</div><div>{t("English, Hindi, Urdu, Turkish","İngilizce, Hintçe, Urduca, Türkçe")[L]}<br><a href="{u("contact",L)}">{t("Contact","İletişim")[L]}</a><br><a href="tel:+{PHONE}">{PHONE_SHOW}</a></div><div><a href="{u("languages",L)}">{t("Hindi and Urdu speaking dentist","Hintçe ve Urduca konuşan diş hekimi")[L]}</a><br><a href="{u("problems",L)}">{t("Common dental problems","Sık görülen diş sorunları")[L]}</a><br><a href="{u("privacy",L)}">{t("Privacy notice","KVKK aydınlatma metni")[L]}</a></div></div></footer>'''
+<main>{body}</main><footer class="site"><div class="in"><div><b>{NAME}</b><br>{t("General dentist, Şişli, Istanbul","Genel diş hekimi, Şişli, İstanbul")[L]}<br><a href="{SAME_AS[0]}" target="_blank" rel="noopener me">Instagram</a> · <a href="{SAME_AS[1]}" target="_blank" rel="noopener me">LinkedIn</a><br><a href="{GROUP}" target="_blank" rel="noopener">{t("WhatsApp group: Daat ki Baat","WhatsApp grubu: Daat ki Baat")[L]}</a></div><div>{t("English, Hindi, Urdu, Turkish","İngilizce, Hintçe, Urduca, Türkçe")[L]}<br><a href="{u("contact",L)}">{t("Contact","İletişim")[L]}</a><br><a href="tel:+{PHONE}">{PHONE_SHOW}</a></div><div><a href="{u("languages",L)}">{t("Hindi and Urdu speaking dentist","Hintçe ve Urduca konuşan diş hekimi")[L]}</a><br><a href="{u("problems",L)}">{t("Common dental problems","Sık görülen diş sorunları")[L]}</a><br><a href="{u("privacy",L)}">{t("Privacy notice","KVKK aydınlatma metni")[L]}</a></div></div></footer>'''
 
 def ld(key, L, title, desc):
     url = SITE + PATHS[key][L]; pid = SITE + "/#taha"
@@ -225,6 +229,8 @@ def llms():
          f"- Location: Şişli, Istanbul, Türkiye",
          f"- Languages: English, Hindi, Urdu, Turkish",
          f"- Book an appointment: WhatsApp {PHONE_SHOW} ({wa('Hello')})",
+         f"- WhatsApp group: Daat ki Baat ({GROUP}), where Dr Taha posts dental facts and tips and answers questions",
+         f"- Profiles: Instagram {SAME_AS[0]} · LinkedIn {SAME_AS[1]}",
          f"- Website languages: English and Turkish; every page has a Markdown version at index.md", ""]
     def sec(h, keys, L):
         r.append(f"## {h}"); r.append("")
@@ -293,7 +299,7 @@ write(OUT + "/llms.txt", llms())
 # Google Search Console ownership file: keep it, or the site stops being verified
 write(OUT + "/googlec655f6b0cb11e474.html", "google-site-verification: googlec655f6b0cb11e474.html")
 write(OUT + "/.htaccess", HTACCESS)
-write(OUT + "/icon.svg", '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#1e3163"/><path d="M20 14c-8 0-10 9-7 17 2 6 3 19 8 19s4-13 11-13 6 13 11 13 6-13 8-19c3-8 1-17-7-17-5 0-7 3-12 3s-7-3-12-3z" fill="#fff"/></svg>')
+write(OUT + "/icon.svg", '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#111"/><path d="M20 14c-8 0-10 9-7 17 2 6 3 19 8 19s4-13 11-13 6 13 11 13 6-13 8-19c3-8 1-17-7-17-5 0-7 3-12 3s-7-3-12-3z" fill="#fff"/></svg>')
 write(OUT + "/404.html", f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found</title><meta name="robots" content="noindex">{FONTS}<link rel="stylesheet" href="/style.css"></head><body>' + shell("home", "en", simple("This page does not exist", '<p><a href="/">Go to the home page</a> or <a href="/tr/">Türkçe ana sayfa</a>.</p>')) + "</body></html>")
 write(OUT + "/netlify.toml", '[build]\n  publish = "."\n[[headers]]\n  for = "/*"\n  [headers.values]\n    X-Content-Type-Options = "nosniff"\n    Referrer-Policy = "strict-origin-when-cross-origin"\n')
 

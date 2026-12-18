@@ -3,7 +3,8 @@ NAME = "Dr Taha Sıddıkuı"
 PHONE_SHOW = "+90 546 908 54 74"
 PHONE = "905469085474"
 SITE = "https://drtahasiddikui.com"
-SAME_AS = []   # links to your public profiles (Google Business, Instagram, LinkedIn...)
+SAME_AS = ["https://www.instagram.com/drtahasiddikui/", "https://www.linkedin.com/in/drtahasiddikui/"]   # public profiles
+GROUP = "https://chat.whatsapp.com/KpJVQaRMQepDSCza9AFBxH"   # Daat ki Baat WhatsApp group
 DATE = "2026-12-08"
 
 def t(en, tr): return {"en": en, "tr": tr}
@@ -350,7 +351,7 @@ This website has no forms and does not collect your details itself. When you tap
 ## Why
 Only to answer your message and arrange an appointment. It is not used for advertising.
 ## Where it goes
-Messages are sent and kept through WhatsApp, which is covered by WhatsApp's own terms and may store data outside Türkiye. This website is hosted by Netlify. Fonts on this site load from Google, which receives your IP address when they do.
+Messages are sent and kept through WhatsApp, which is covered by WhatsApp's own terms and may store data outside Türkiye. If you join the Daat ki Baat WhatsApp group, other members can see your phone number and anything you post there. This website is hosted by Hostinger. Fonts on this site load from Google, which receives your IP address when they do.
 ## How long
 Only as long as needed to deal with your message. You can ask for it to be deleted at any time.
 ## Your rights
@@ -362,7 +363,7 @@ Bu sitede form yoktur ve site bilgilerinizi kendisi toplamaz. "Randevu alın" d�
 ## Amaç
 Yalnızca mesajınızı yanıtlamak ve randevu ayarlamak. Reklam amacıyla kullanılmaz.
 ## Veriler nereye gider
-Mesajlar WhatsApp üzerinden gönderilir ve saklanır; WhatsApp'ın kendi koşullarına tabidir ve veriler Türkiye dışında saklanabilir. Bu site Netlify tarafından barındırılır. Sitedeki yazı tipleri Google'dan yüklenir ve bu sırada IP adresiniz Google'a iletilir.
+Mesajlar WhatsApp üzerinden gönderilir ve saklanır; WhatsApp'ın kendi koşullarına tabidir ve veriler Türkiye dışında saklanabilir. Daat ki Baat WhatsApp grubuna katılırsanız, diğer üyeler telefon numaranızı ve orada paylaştıklarınızı görebilir. Bu site Hostinger tarafından barındırılır. Sitedeki yazı tipleri Google'dan yüklenir ve bu sırada IP adresiniz Google'a iletilir.
 ## Saklama süresi
 Yalnızca mesajınızla ilgilenmek için gereken süre boyunca. Dilediğiniz zaman silinmesini isteyebilirsiniz.
 ## Haklarınız
