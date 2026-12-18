@@ -139,6 +139,7 @@ def pages(L):
     return P
 
 CSS = open(ROOT + "/style.css", encoding="utf8").read()
+import hashlib; CSSV = hashlib.md5(CSS.encode()).hexdigest()[:8]   # changes whenever the styling changes, so browsers fetch the new file
 FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Noto+Nastaliq+Urdu:wght@400;600&family=Playfair+Display:wght@500;600&family=Tiro+Devanagari+Hindi&display=swap">'
 SLIDEJS = "document.querySelectorAll('.slider').forEach(s=>{const k=s.querySelector('.track'),d=[...s.querySelectorAll('.dots i')],n=d.length,at=()=>Math.round(k.scrollLeft/(k.clientWidth||1)),go=i=>k.scrollTo({left:((i+n)%n)*k.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});k.addEventListener('scroll',()=>d.forEach((x,i)=>x.classList.toggle('on',i===at())));s.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>go(at()+ +b.dataset.d)));k.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();go(at()+(e.key==='ArrowRight'?1:-1))}})});"
 OPENJS = "<script>{const o=()=>{const d=document.getElementById(location.hash.slice(1));if(d&&d.tagName==='DETAILS')d.open=true};addEventListener('hashchange',o);o()}</script>"
@@ -285,7 +286,7 @@ for L in ("en", "tr"):
 <html lang="{L}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">{'<meta name="robots" content="noindex">' if hide else f'<link rel="canonical" href="{url}">{alt}'}
 <meta property="og:type" content="{"article" if key.startswith("post-") else "website"}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/share.png"><meta property="og:locale" content="{"en_GB" if L == "en" else "tr_TR"}"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/icon.svg" type="image/svg+xml">{FONTS}<link rel="stylesheet" href="/style.css"><script type="application/ld+json">{ld(key, L, title, desc)}</script></head><body>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">{FONTS}<link rel="stylesheet" href="/style.css?v={CSSV}"><script type="application/ld+json">{ld(key, L, title, desc)}</script></head><body>
 {shell(key, L, body)}{OPENJS if key in ("dentistry", "problems") else ""}{"<script>{" + SLIDEJS + "}</script>" if key == "home" else ""}</body></html>''')
         write(OUT + PATHS[key][L] + "index.md", f"# {title}\n\n> {desc}\n\nCanonical: {url}\n\n" + tomd(body, url))
         mdl.append((key, L, title.split(" | ")[0], desc))
@@ -300,7 +301,7 @@ write(OUT + "/llms.txt", llms())
 write(OUT + "/googlec655f6b0cb11e474.html", "google-site-verification: googlec655f6b0cb11e474.html")
 write(OUT + "/.htaccess", HTACCESS)
 write(OUT + "/icon.svg", '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#111"/><path d="M20 14c-8 0-10 9-7 17 2 6 3 19 8 19s4-13 11-13 6 13 11 13 6-13 8-19c3-8 1-17-7-17-5 0-7 3-12 3s-7-3-12-3z" fill="#fff"/></svg>')
-write(OUT + "/404.html", f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found</title><meta name="robots" content="noindex">{FONTS}<link rel="stylesheet" href="/style.css"></head><body>' + shell("home", "en", simple("This page does not exist", '<p><a href="/">Go to the home page</a> or <a href="/tr/">Türkçe ana sayfa</a>.</p>')) + "</body></html>")
+write(OUT + "/404.html", f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found</title><meta name="robots" content="noindex">{FONTS}<link rel="stylesheet" href="/style.css?v={CSSV}"></head><body>' + shell("home", "en", simple("This page does not exist", '<p><a href="/">Go to the home page</a> or <a href="/tr/">Türkçe ana sayfa</a>.</p>')) + "</body></html>")
 write(OUT + "/netlify.toml", '[build]\n  publish = "."\n[[headers]]\n  for = "/*"\n  [headers.values]\n    X-Content-Type-Options = "nosniff"\n    Referrer-Policy = "strict-origin-when-cross-origin"\n')
 
 # single-file private preview: same pages, routed on the hash
