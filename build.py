@@ -2,6 +2,7 @@ import json, os, shutil, html
 from urllib.parse import quote
 from content import *
 import extra, art; extra.apply(POSTS)
+from problems import PROBLEMS
 ROOT = os.path.dirname(os.path.abspath(__file__)); OUT = ROOT + "/site"; PRE = ROOT + "/preview"
 e = html.escape
 PREVIEW = False
@@ -9,7 +10,7 @@ PREVIEW = False
 PATHS = {
  "home": t("/", "/tr/"), "dentistry": t("/general-dentistry/", "/tr/genel-dis-hekimligi/"),
  "about": t("/about/", "/tr/hakkimda/"), "languages": t("/hindi-urdu-speaking-dentist-istanbul/", "/tr/hintce-urduca-konusan-dis-hekimi-istanbul/"),
- "blog": t("/blog/", "/tr/blog/"), "privacy": t("/privacy/", "/tr/gizlilik/")}
+ "blog": t("/blog/", "/tr/blog/"), "problems": t("/dental-problems/", "/tr/dis-sorunlari/"), "privacy": t("/privacy/", "/tr/gizlilik/")}
 for p in POSTS: PATHS["post-" + p["id"]] = t(f"/blog/{p['slug']['en']}/", f"/tr/blog/{p['slug']['tr']}/")
 
 def u(key, L, anchor=""):
@@ -74,7 +75,25 @@ def languages(L):
 def blog(L):
     li = "".join(f'<li><a href="{u("post-"+p["id"],L)}">{e(p["q"][L])}</a><p>{e(p["d"][L])}</p></li>' for p in POSTS)
     return f'''<section class="band top"><div class="in"><h1>{t("Questions patients ask, answered","Hastaların sorduğu sorular ve cevapları")[L]}</h1><p class="lede">{t("The short answer first, then the reasons.","Önce kısa cevap, sonra nedenleri.")[L]}</p></div></section>
-<section class="band"><div class="in"><ul class="qs big">{li}</ul></div></section>{cta(L)}'''
+<section class="band"><div class="in"><ul class="qs big">{li}</ul></div></section>
+<section class="band soft"><div class="in"><h2>{t("Common dental problems, answered","Sık görülen diş sorunları ve cevapları")[L]}</h2><p class="lede">{t("Short answers to 200 questions patients ask, from a broken tooth to bleeding gums. Choose a topic.","Kırık bir dişten kanayan diş etlerine, hastaların sorduğu 200 soruya kısa cevaplar. Bir konu seçin.")[L]}</p>{jump(L, True)}</div></section>{cta(L)}'''
+
+def jump(L, away=False):
+    href = (lambda g: u("problems", L, g["id"][L])) if away else (lambda g: "#" + aid(g["id"][L], L))
+    return f'<nav class="jump" aria-label="{t("Topics","Konular")[L]}">' + "".join(f'<a href="{href(g)}">{e(g["h"][L])}</a>' for g in PROBLEMS) + "</nav>"
+
+def problems(L):
+    more = {"languages": t("Read about appointments in Hindi and Urdu","Hintçe ve Urduca randevular hakkında okuyun")}
+    n, out = 0, []
+    for g in PROBLEMS:
+        qs = ""
+        for q, a, link in g["items"]:
+            n += 1
+            m = f'<p class="more"><a href="{u(link,L)}">{(more[link] if link in more else t("Read the full answer","Cevabın tamamını okuyun"))[L]}</a></p>' if link else ""
+            qs += f'<details class="qa" id="{aid("q"+str(n),L)}"><summary>{e(q[L])}</summary><div><p>{e(a[L])}</p>{m}</div></details>'
+        out.append(f'<section class="pgrp" id="{aid(g["id"][L],L)}" aria-labelledby="{aid(g["id"][L],L)}-h"><h2 id="{aid(g["id"][L],L)}-h">{e(g["h"][L])}</h2>{qs}<p class="grpbook"><a href="{wal(L)}" target="_blank" rel="noopener">{t("Book an appointment on WhatsApp","WhatsApp\'tan randevu alın")[L]}</a></p></section>')
+    return f'''<section class="band top"><div class="in"><p class="crumb"><a href="{u("blog",L)}">Blog</a></p><h1>{t("Common dental problems, answered","Sık görülen diş sorunları ve cevapları")[L]}</h1><p class="lede">{t("Find your problem and tap the question to read a short answer. This is general information and cannot replace an examination.","Sorununuzu bulun ve kısa cevabı okumak için soruya dokunun. Bu genel bir bilgilendirmedir ve muayenenin yerini tutmaz.")[L]}</p>{jump(L)}</div></section>
+<section class="band"><div class="in">{"".join(out)}</div></section>{cta(L)}'''
 
 def post(p, L):
     i = POSTS.index(p); more = [POSTS[(i + k) % len(POSTS)] for k in (1, 2, 3)]
@@ -97,6 +116,8 @@ def pages(L):
       t("Looking for an Indian dentist or a Hindi or Urdu speaking dentist in Istanbul? Dr Taha Sıddıkuı trained in India and sees patients in Şişli.", "İstanbul'da Hintçe veya Urduca konuşan diş hekimi mi arıyorsunuz? Dr Taha Sıddıkuı Hindistan'da eğitim aldı ve Şişli'de hasta görüyor.")[L], languages(L)),
      ("blog", t("Dental Questions Answered | Dr Taha Sıddıkuı", "Diş Sağlığı Soruları ve Cevapları | Dr Taha Sıddıkuı")[L],
       t("Short, clear answers to the dental questions patients really ask, from toothache that vanishes to whether cleaning loosens teeth.", "Kendiliğinden geçen diş ağrısından temizliğin dişleri sallayıp sallamadığına, hastaların gerçekten sorduğu sorulara kısa cevaplar.")[L], blog(L)),
+     ("problems", t("Common Dental Problems Answered | Dr Taha Sıddıkuı", "Sık Görülen Diş Sorunları ve Cevapları | Dr Taha")[L],
+      t("Toothache, a broken tooth, bleeding gums, wisdom teeth and more: 200 questions patients ask, answered simply by a dentist in Şişli, Istanbul.", "Diş ağrısı, kırık diş, kanayan diş eti, yirmilik dişler ve daha fazlası: hastaların sorduğu 200 soruya Şişli'deki bir diş hekiminden sade cevaplar.")[L], problems(L)),
      ("privacy", t("Privacy Notice | Dr Taha Sıddıkuı", "KVKK Aydınlatma Metni | Dr Taha Sıddıkuı")[L], t("How appointment messages sent from this website are handled.", "Bu siteden gönderilen randevu mesajlarının nasıl işlendiği.")[L], simple(t("Privacy notice", "KVKK aydınlatma metni")[L], md(PRIVACY[L])))]
     for p in POSTS: P.append(("post-" + p["id"], p["q"][L] + (" | Dr Taha" if len(p["q"][L]) < 58 else ""), p["d"][L], post(p, L)))
     return P
@@ -109,10 +130,10 @@ NAV = [("dentistry", t("Treatments", "Tedaviler")), ("about", t("About", "Hakkı
 
 def shell(key, L, body):
     o = "tr" if L == "en" else "en"
-    sec = "blog" if key.startswith("post-") else key
+    sec = "blog" if key.startswith("post-") or key == "problems" else key
     nav = "".join(f'<a href="{u(k,L)}"{" aria-current=page" if k == sec else ""}>{n[L]}</a>' for k, n in NAV)
     return f'''<header class="site"><div class="in"><a class="brand" href="{u("home",L)}">{NAME}</a><nav aria-label="{t("Main","Ana menü")[L]}">{nav}</nav><span class="sw" role="group" aria-label="Language / Dil"><a href="{u(key,"en")}" lang="en" hreflang="en" title="English"{" aria-current=true" if L=="en" else ""}>EN</a><a href="{u(key,"tr")}" lang="tr" hreflang="tr" title="Türkçe"{" aria-current=true" if L=="tr" else ""}>TR</a></span></div></header>
-<main>{body}</main><footer class="site"><div class="in"><div><b>{NAME}</b><br>{t("General dentist, Şişli, Istanbul","Genel diş hekimi, Şişli, İstanbul")[L]}</div><div>{t("English, Hindi, Urdu, Turkish","İngilizce, Hintçe, Urduca, Türkçe")[L]}<br>WhatsApp {PHONE_SHOW}</div><div><a href="{u("languages",L)}">{t("Hindi and Urdu speaking dentist","Hintçe ve Urduca konuşan diş hekimi")[L]}</a><br><a href="{u("privacy",L)}">{t("Privacy notice","KVKK aydınlatma metni")[L]}</a></div></div></footer>'''
+<main>{body}</main><footer class="site"><div class="in"><div><b>{NAME}</b><br>{t("General dentist, Şişli, Istanbul","Genel diş hekimi, Şişli, İstanbul")[L]}</div><div>{t("English, Hindi, Urdu, Turkish","İngilizce, Hintçe, Urduca, Türkçe")[L]}<br>WhatsApp {PHONE_SHOW}</div><div><a href="{u("languages",L)}">{t("Hindi and Urdu speaking dentist","Hintçe ve Urduca konuşan diş hekimi")[L]}</a><br><a href="{u("problems",L)}">{t("Common dental problems","Sık görülen diş sorunları")[L]}</a><br><a href="{u("privacy",L)}">{t("Privacy notice","KVKK aydınlatma metni")[L]}</a></div></div></footer>'''
 
 def ld(key, L, title, desc):
     url = SITE + PATHS[key][L]; pid = SITE + "/#taha"
@@ -123,6 +144,9 @@ def ld(key, L, title, desc):
     if key == "home": g.append({"@type": "WebSite", "url": SITE + "/", "name": NAME, "inLanguage": ["en", "tr"]})
     if key == "about": g.append({"@type": "ProfilePage", "url": url, "mainEntity": {"@id": pid}})
     if key == "languages": g.append({"@type": "FAQPage", "inLanguage": L, "mainEntity": [{"@type": "Question", "name": q[L], "acceptedAnswer": {"@type": "Answer", "text": a[L]}} for q, a in LANG_FAQ]})
+    if key == "problems":
+        g.append({"@type": "FAQPage", "url": url, "inLanguage": L, "author": {"@id": pid}, "mainEntity": [{"@type": "Question", "name": q[L], "acceptedAnswer": {"@type": "Answer", "text": a[L]}} for gr in PROBLEMS for q, a, _ in gr["items"]]})
+        g.append({"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Blog", "item": SITE + PATHS["blog"][L]}, {"@type": "ListItem", "position": 2, "name": title.split(" | ")[0], "item": url}]})
     if key.startswith("post-"):
         g.append({"@type": "BlogPosting", "headline": title.split(" | ")[0], "description": desc, "datePublished": DATE, "inLanguage": L, "author": {"@id": pid}, "mainEntityOfPage": url, "image": SITE + "/share.png"})
         g.append({"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Blog", "item": SITE + PATHS["blog"][L]}, {"@type": "ListItem", "position": 2, "name": title.split(" | ")[0], "item": url}]})
@@ -142,7 +166,7 @@ for L in ("en", "tr"):
 <meta name="description" content="{e(desc)}">{'<meta name="robots" content="noindex">' if hide else f'<link rel="canonical" href="{url}">{alt}'}
 <meta property="og:type" content="{"article" if key.startswith("post-") else "website"}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/share.png"><meta property="og:locale" content="{"en_GB" if L == "en" else "tr_TR"}"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">{FONTS}<link rel="stylesheet" href="/style.css"><script type="application/ld+json">{ld(key, L, title, desc)}</script></head><body>
-{shell(key, L, body)}{OPENJS if key == "dentistry" else ""}{"<script>{" + SLIDEJS + "}</script>" if key == "home" else ""}</body></html>''')
+{shell(key, L, body)}{OPENJS if key in ("dentistry", "problems") else ""}{"<script>{" + SLIDEJS + "}</script>" if key == "home" else ""}</body></html>''')
         if not hide:
             smap.append(f'<url><loc>{url}</loc><lastmod>{DATE}</lastmod><xhtml:link rel="alternate" hreflang="en" href="{SITE}{PATHS[key]["en"]}"/><xhtml:link rel="alternate" hreflang="tr" href="{SITE}{PATHS[key]["tr"]}"/></url>')
 write(OUT + "/style.css", CSS)
