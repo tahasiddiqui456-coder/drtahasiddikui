@@ -290,6 +290,8 @@ if os.path.exists(ROOT + "/share.png"): shutil.copy(ROOT + "/share.png", OUT)
 write(OUT + "/sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(smap) + "\n</urlset>\n")
 write(OUT + "/robots.txt", f"# Content signals: https://contentsignals.org/\nUser-agent: *\nContent-Signal: search=yes, ai-input=yes, ai-train=yes\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
 write(OUT + "/llms.txt", llms())
+# Google Search Console ownership file: keep it, or the site stops being verified
+write(OUT + "/googlec655f6b0cb11e474.html", "google-site-verification: googlec655f6b0cb11e474.html")
 write(OUT + "/.htaccess", HTACCESS)
 write(OUT + "/icon.svg", '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#1e3163"/><path d="M20 14c-8 0-10 9-7 17 2 6 3 19 8 19s4-13 11-13 6 13 11 13 6-13 8-19c3-8 1-17-7-17-5 0-7 3-12 3s-7-3-12-3z" fill="#fff"/></svg>')
 write(OUT + "/404.html", f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found</title><meta name="robots" content="noindex">{FONTS}<link rel="stylesheet" href="/style.css"></head><body>' + shell("home", "en", simple("This page does not exist", '<p><a href="/">Go to the home page</a> or <a href="/tr/">Türkçe ana sayfa</a>.</p>')) + "</body></html>")
