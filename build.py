@@ -11,7 +11,7 @@ PREVIEW = False
 PATHS = {
  "home": t("/", "/tr/"), "dentistry": t("/general-dentistry/", "/tr/genel-dis-hekimligi/"),
  "about": t("/about/", "/tr/hakkimda/"), "languages": t("/hindi-urdu-speaking-dentist-istanbul/", "/tr/hintce-urduca-konusan-dis-hekimi-istanbul/"),
- "blog": t("/blog/", "/tr/blog/"), "problems": t("/dental-problems/", "/tr/dis-sorunlari/"), "privacy": t("/privacy/", "/tr/gizlilik/")}
+ "blog": t("/blog/", "/tr/blog/"), "problems": t("/dental-problems/", "/tr/dis-sorunlari/"), "contact": t("/contact/", "/tr/iletisim/"), "privacy": t("/privacy/", "/tr/gizlilik/")}
 for p in POSTS: PATHS["post-" + p["id"]] = t(f"/blog/{p['slug']['en']}/", f"/tr/blog/{p['slug']['tr']}/")
 
 def u(key, L, anchor=""):
@@ -104,6 +104,15 @@ def post(p, L):
 <div class="band"><div class="in two rev"><div class="prose">{md(p["b"][L])}<p class="note">{t("This is general information. It cannot replace an examination.","Bu genel bir bilgilendirmedir. Muayenenin yerini tutmaz.")[L]}</p></div>
 <aside><h2>{t("Sources","Kaynaklar")[L]}</h2><ul>{src}</ul><h2>{t("Read next","Sıradaki sorular")[L]}</h2><ul>{mo}</ul></aside></div></div></article>{cta(L)}'''
 
+def contact(L):
+    return f'''<section class="band top"><div class="in"><h1>{t("Contact","İletişim")[L]}</h1><p class="lede">{t("The easiest way to reach me is WhatsApp. Tell me what's bothering you, your name and some times that suit you, and I'll reply to arrange an appointment.","Bana ulaşmanın en kolay yolu WhatsApp. Sizi neyin rahatsız ettiğini, adınızı ve size uygun birkaç zamanı yazın; randevu ayarlamak için size dönüş yapacağım.")[L]}</p></div></section>
+<section class="band"><div class="in"><dl class="facts">
+<div><dt>WhatsApp</dt><dd><a href="{wal(L)}" target="_blank" rel="noopener">{PHONE_SHOW}</a></dd></div>
+<div><dt>{t("Phone","Telefon")[L]}</dt><dd><a href="tel:+{PHONE}">{PHONE_SHOW}</a></dd></div>
+<div><dt>{t("Where","Yer")[L]}</dt><dd>{t("Şişli, Istanbul. I'll send the exact address once we agree on a time.","Şişli, İstanbul. Bir zamanda anlaştığımızda tam adresi gönderirim.")[L]}</dd></div>
+<div><dt>{t("Languages","Diller")[L]}</dt><dd>{t("English, Hindi, Urdu, Turkish","İngilizce, Hintçe, Urduca, Türkçe")[L]}</dd></div>
+</dl><p class="note">{t("For a medical emergency, such as swelling that is spreading or trouble breathing or swallowing, call 112.","Yayılan şişlik veya nefes alma ya da yutkunma güçlüğü gibi acil bir durumda 112'yi arayın.")[L]}</p></div></section>{cta(L)}'''
+
 def simple(h, body): return f'<section class="band top"><div class="in"><h1>{h}</h1></div></section><section class="band"><div class="in prose">{body}</div></section>'
 
 def pages(L):
@@ -119,6 +128,8 @@ def pages(L):
       t("Short, clear answers to the dental questions patients really ask, from toothache that vanishes to whether cleaning loosens teeth.", "Kendiliğinden geçen diş ağrısından temizliğin dişleri sallayıp sallamadığına, hastaların gerçekten sorduğu sorulara kısa cevaplar.")[L], blog(L)),
      ("problems", t("Common Dental Problems Answered | Dr Taha Sıddıkuı", "Sık Görülen Diş Sorunları ve Cevapları | Dr Taha")[L],
       t("Toothache, a broken tooth, bleeding gums, wisdom teeth and more: 200 questions patients ask, answered simply by a dentist in Şişli, Istanbul.", "Diş ağrısı, kırık diş, kanayan diş eti, yirmilik dişler ve daha fazlası: hastaların sorduğu 200 soruya Şişli'deki bir diş hekiminden sade cevaplar.")[L], problems(L)),
+     ("contact", t("Contact Dr Taha Sıddıkuı | Dentist in Şişli, Istanbul", "İletişim | Dr Taha Sıddıkuı, Şişli Diş Hekimi")[L],
+      t("Book an appointment on WhatsApp in English, Hindi, Urdu or Turkish. General dentist in Şişli, Istanbul.", "İngilizce, Hintçe, Urduca veya Türkçe olarak WhatsApp'tan randevu alın. Şişli, İstanbul'da genel diş hekimi.")[L], contact(L)),
      ("privacy", t("Privacy Notice | Dr Taha Sıddıkuı", "KVKK Aydınlatma Metni | Dr Taha Sıddıkuı")[L], t("How appointment messages sent from this website are handled.", "Bu siteden gönderilen randevu mesajlarının nasıl işlendiği.")[L], simple(t("Privacy notice", "KVKK aydınlatma metni")[L], md(PRIVACY[L])))]
     for p in POSTS: P.append(("post-" + p["id"], p["q"][L] + (" | Dr Taha" if len(p["q"][L]) < 58 else ""), p["d"][L], post(p, L)))
     return P
@@ -134,7 +145,7 @@ def shell(key, L, body):
     sec = "blog" if key.startswith("post-") or key == "problems" else key
     nav = "".join(f'<a href="{u(k,L)}"{" aria-current=page" if k == sec else ""}>{n[L]}</a>' for k, n in NAV)
     return f'''<header class="site"><div class="in"><a class="brand" href="{u("home",L)}">{NAME}</a><nav aria-label="{t("Main","Ana menü")[L]}">{nav}</nav><span class="sw" role="group" aria-label="Language / Dil"><a href="{u(key,"en")}" lang="en" hreflang="en" title="English"{" aria-current=true" if L=="en" else ""}>EN</a><a href="{u(key,"tr")}" lang="tr" hreflang="tr" title="Türkçe"{" aria-current=true" if L=="tr" else ""}>TR</a></span></div></header>
-<main>{body}</main><footer class="site"><div class="in"><div><b>{NAME}</b><br>{t("General dentist, Şişli, Istanbul","Genel diş hekimi, Şişli, İstanbul")[L]}</div><div>{t("English, Hindi, Urdu, Turkish","İngilizce, Hintçe, Urduca, Türkçe")[L]}<br><a href="{wal(L)}" target="_blank" rel="noopener">{t("Contact on WhatsApp","WhatsApp'tan iletişim")[L]}</a><br><a href="tel:+{PHONE}">{PHONE_SHOW}</a></div><div><a href="{u("languages",L)}">{t("Hindi and Urdu speaking dentist","Hintçe ve Urduca konuşan diş hekimi")[L]}</a><br><a href="{u("problems",L)}">{t("Common dental problems","Sık görülen diş sorunları")[L]}</a><br><a href="{u("privacy",L)}">{t("Privacy notice","KVKK aydınlatma metni")[L]}</a></div></div></footer>'''
+<main>{body}</main><footer class="site"><div class="in"><div><b>{NAME}</b><br>{t("General dentist, Şişli, Istanbul","Genel diş hekimi, Şişli, İstanbul")[L]}</div><div>{t("English, Hindi, Urdu, Turkish","İngilizce, Hintçe, Urduca, Türkçe")[L]}<br><a href="{u("contact",L)}">{t("Contact","İletişim")[L]}</a><br><a href="tel:+{PHONE}">{PHONE_SHOW}</a></div><div><a href="{u("languages",L)}">{t("Hindi and Urdu speaking dentist","Hintçe ve Urduca konuşan diş hekimi")[L]}</a><br><a href="{u("problems",L)}">{t("Common dental problems","Sık görülen diş sorunları")[L]}</a><br><a href="{u("privacy",L)}">{t("Privacy notice","KVKK aydınlatma metni")[L]}</a></div></div></footer>'''
 
 def ld(key, L, title, desc):
     url = SITE + PATHS[key][L]; pid = SITE + "/#taha"
@@ -143,7 +154,7 @@ def ld(key, L, title, desc):
       "workLocation": {"@type": "Place", "address": {"@type": "PostalAddress", "addressLocality": "Şişli", "addressRegion": "İstanbul", "addressCountry": "TR"}}}
     person["telephone"] = "+" + PHONE
     if SAME_AS: person["sameAs"] = SAME_AS
-    dentist = {"@type": "Dentist", "@id": SITE + "/#dentist", "name": NAME, "url": SITE + "/", "telephone": "+" + PHONE,
+    dentist = {"@type": ["Dentist", "LocalBusiness"], "@id": SITE + "/#dentist", "name": NAME, "url": SITE + "/", "telephone": "+" + PHONE,
       "description": "Indian-trained general dentist in Şişli, Istanbul, seeing patients in English, Hindi, Urdu and Turkish. Appointments are booked on WhatsApp.",
       "image": SITE + "/share.png", "logo": SITE + "/icon.svg",
       "address": {"@type": "PostalAddress", "addressLocality": "Şişli", "addressRegion": "İstanbul", "addressCountry": "TR"},
@@ -220,7 +231,7 @@ def llms():
         for k in keys:
             ti, d = by[(k, L)]; r.append(f"- [{ti}]({md_url(k, L)}): {d}")
         r.append("")
-    main = ["home", "dentistry", "about", "languages", "problems", "blog"]
+    main = ["home", "dentistry", "about", "languages", "problems", "blog", "contact"]
     sec("Main pages", main, "en")
     sec("Blog posts", ["post-" + p["id"] for p in POSTS], "en")
     sec("Türkçe sayfalar", main + ["post-" + p["id"] for p in POSTS], "tr")
