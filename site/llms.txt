@@ -1,0 +1,51 @@
+# Dr Taha Sıddıkuı
+
+> Indian-trained general dentist in Şişli, Istanbul (Türkiye). Sees patients in English, Hindi, Urdu and Turkish. Appointments are booked on WhatsApp.
+
+- Profession: dentist (general dentistry), studied in Bengaluru, India (Ramaiah University of Applied Sciences), fellowship in implantology
+- Location: Şişli, Istanbul, Türkiye
+- Languages: English, Hindi, Urdu, Turkish
+- Book an appointment: WhatsApp +90 546 908 54 74 (https://wa.me/905469085474?text=Hello)
+- Website languages: English and Turkish; every page has a Markdown version at index.md
+
+## Main pages
+
+- [Indian-Trained Dentist in Istanbul](https://drtahasiddikui.com/index.md): General dentist in Şişli, Istanbul, trained in India. Appointments in English, Hindi, Urdu and Turkish. Read about treatments or book on WhatsApp.
+- [General Dentistry in Şişli, Istanbul](https://drtahasiddikui.com/general-dentistry/index.md): Root canals, fillings, cleaning, implants, veneers, whitening, braces and Invisalign, explained simply by an English, Hindi and Urdu speaking dentist.
+- [About Dr Taha Sıddıkuı, Dentist in Istanbul](https://drtahasiddikui.com/about/index.md): Dentist trained in Bengaluru, India, with a fellowship in implantology. Based in Istanbul and speaks English, Hindi, Urdu and Turkish.
+- [Hindi & Urdu Speaking Dentist in Istanbul](https://drtahasiddikui.com/hindi-urdu-speaking-dentist-istanbul/index.md): Looking for an Indian dentist or a Hindi or Urdu speaking dentist in Istanbul? Dr Taha Sıddıkuı trained in India and sees patients in Şişli.
+- [Common Dental Problems Answered](https://drtahasiddikui.com/dental-problems/index.md): Toothache, a broken tooth, bleeding gums, wisdom teeth and more: 200 questions patients ask, answered simply by a dentist in Şişli, Istanbul.
+- [Dental Questions Answered](https://drtahasiddikui.com/blog/index.md): Short, clear answers to the dental questions patients really ask, from toothache that vanishes to whether cleaning loosens teeth.
+
+## Blog posts
+
+- [My toothache went away on its own. Am I fine?](https://drtahasiddikui.com/blog/toothache-went-away/index.md): A tooth that suddenly stops hurting is not always good news. Here is why, and what to do.
+- [Does teeth cleaning make your teeth loose?](https://drtahasiddikui.com/blog/does-teeth-cleaning-loosen-teeth/index.md): Almost every family has someone who says so. What is really happening after a scaling.
+- [Does a root canal hurt as much as people say?](https://drtahasiddikui.com/blog/does-a-root-canal-hurt/index.md): The pain in the stories usually belongs to the infection, not the treatment.
+- [My tooth got knocked out. What do I do right now?](https://drtahasiddikui.com/blog/knocked-out-tooth-what-to-do/index.md): The next few minutes matter. Read this before you need it.
+- [I drink five teas a day. What is it doing to my teeth?](https://drtahasiddikui.com/blog/what-tea-does-to-your-teeth/index.md): Chai or çay, the tea itself is not the main problem.
+- [My gums bleed when I brush. Should I stop brushing there?](https://drtahasiddikui.com/blog/gums-bleed-when-brushing/index.md): Stopping feels sensible. It usually makes things worse.
+- [Do my wisdom teeth really have to come out?](https://drtahasiddikui.com/blog/do-wisdom-teeth-need-to-come-out/index.md): Having them is not a reason to remove them.
+- [Will whitening ruin my teeth?](https://drtahasiddikui.com/blog/does-whitening-ruin-teeth/index.md): What is normal, what is not, and why charcoal is not a shortcut.
+
+## Türkçe sayfalar
+
+- [Şişli Diş Hekimi Dr Taha Sıddıkuı](https://drtahasiddikui.com/tr/index.md): Şişli, İstanbul'da genel diş hekimi. İngilizce, Hintçe, Urduca ve Türkçe randevu. Tedaviler hakkında bilgi alın veya WhatsApp'tan randevu alın.
+- [Genel Diş Hekimliği, Şişli](https://drtahasiddikui.com/tr/genel-dis-hekimligi/index.md): Kanal tedavisi, dolgu, diş taşı temizliği, implant, lamine, beyazlatma, diş teli ve Invisalign hakkında sade bilgiler.
+- [Dr Taha Sıddıkuı Hakkında](https://drtahasiddikui.com/tr/hakkimda/index.md): Bengaluru, Hindistan'da eğitim almış, implantoloji fellowship programına katılmış diş hekimi. İngilizce, Hintçe, Urduca ve Türkçe konuşur.
+- [Hintçe ve Urduca Konuşan Diş Hekimi, İstanbul](https://drtahasiddikui.com/tr/hintce-urduca-konusan-dis-hekimi-istanbul/index.md): İstanbul'da Hintçe veya Urduca konuşan diş hekimi mi arıyorsunuz? Dr Taha Sıddıkuı Hindistan'da eğitim aldı ve Şişli'de hasta görüyor.
+- [Sık Görülen Diş Sorunları ve Cevapları](https://drtahasiddikui.com/tr/dis-sorunlari/index.md): Diş ağrısı, kırık diş, kanayan diş eti, yirmilik dişler ve daha fazlası: hastaların sorduğu 200 soruya Şişli'deki bir diş hekiminden sade cevaplar.
+- [Diş Sağlığı Soruları ve Cevapları](https://drtahasiddikui.com/tr/blog/index.md): Kendiliğinden geçen diş ağrısından temizliğin dişleri sallayıp sallamadığına, hastaların gerçekten sorduğu sorulara kısa cevaplar.
+- [Diş ağrım kendiliğinden geçti. Sorun bitti mi?](https://drtahasiddikui.com/tr/blog/dis-agrisi-kendiliginden-gecti/index.md): Aniden susan bir diş her zaman iyi haber değildir. Nedenini ve ne yapmanız gerektiğini okuyun.
+- [Diş taşı temizliği dişleri sallar mı?](https://drtahasiddikui.com/tr/blog/dis-tasi-temizligi-disleri-sallar-mi/index.md): Hemen her ailede bunu söyleyen biri vardır. Temizlikten sonra gerçekte ne oluyor?
+- [Kanal tedavisi söylendiği kadar acıtır mı?](https://drtahasiddikui.com/tr/blog/kanal-tedavisi-acitir-mi/index.md): Anlatılan ağrı çoğu zaman tedaviye değil, enfeksiyona aittir.
+- [Dişim yerinden çıktı. Şu an ne yapmalıyım?](https://drtahasiddikui.com/tr/blog/yerinden-cikan-dis-ne-yapmali/index.md): Önümüzdeki birkaç dakika önemli. İhtiyacınız olmadan önce okuyun.
+- [Günde beş bardak çay içiyorum. Dişlerime ne oluyor?](https://drtahasiddikui.com/tr/blog/cay-dislere-ne-yapar/index.md): Çayın kendisi asıl sorun değil.
+- [Fırçalarken diş etim kanıyor. Orayı fırçalamayı bırakmalı mıyım?](https://drtahasiddikui.com/tr/blog/fircalarken-dis-eti-kanamasi/index.md): Bırakmak mantıklı gelir. Genellikle durumu kötüleştirir.
+- [Yirmilik dişlerimi gerçekten çektirmem gerekiyor mu?](https://drtahasiddikui.com/tr/blog/yirmilik-dis-cekilmeli-mi/index.md): Var olmaları, çekilmeleri için bir neden değildir.
+- [Diş beyazlatma dişlerime zarar verir mi?](https://drtahasiddikui.com/tr/blog/dis-beyazlatma-zararli-mi/index.md): Ne normal, ne değil ve kömür neden kestirme yol değil.
+
+## Optional
+
+- [Privacy Notice](https://drtahasiddikui.com/privacy/index.md): How appointment messages sent from this website are handled.
+- [Sitemap](https://drtahasiddikui.com/sitemap.xml): all pages with English and Turkish alternates

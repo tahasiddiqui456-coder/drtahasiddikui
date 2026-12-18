@@ -1,4 +1,5 @@
-import json, os, shutil, html
+import json, os, shutil, html, re, datetime
+from html.parser import HTMLParser
 from urllib.parse import quote
 from content import *
 import extra, art; extra.apply(POSTS)
@@ -133,14 +134,25 @@ def shell(key, L, body):
     sec = "blog" if key.startswith("post-") or key == "problems" else key
     nav = "".join(f'<a href="{u(k,L)}"{" aria-current=page" if k == sec else ""}>{n[L]}</a>' for k, n in NAV)
     return f'''<header class="site"><div class="in"><a class="brand" href="{u("home",L)}">{NAME}</a><nav aria-label="{t("Main","Ana menü")[L]}">{nav}</nav><span class="sw" role="group" aria-label="Language / Dil"><a href="{u(key,"en")}" lang="en" hreflang="en" title="English"{" aria-current=true" if L=="en" else ""}>EN</a><a href="{u(key,"tr")}" lang="tr" hreflang="tr" title="Türkçe"{" aria-current=true" if L=="tr" else ""}>TR</a></span></div></header>
-<main>{body}</main><footer class="site"><div class="in"><div><b>{NAME}</b><br>{t("General dentist, Şişli, Istanbul","Genel diş hekimi, Şişli, İstanbul")[L]}</div><div>{t("English, Hindi, Urdu, Turkish","İngilizce, Hintçe, Urduca, Türkçe")[L]}<br>WhatsApp {PHONE_SHOW}</div><div><a href="{u("languages",L)}">{t("Hindi and Urdu speaking dentist","Hintçe ve Urduca konuşan diş hekimi")[L]}</a><br><a href="{u("problems",L)}">{t("Common dental problems","Sık görülen diş sorunları")[L]}</a><br><a href="{u("privacy",L)}">{t("Privacy notice","KVKK aydınlatma metni")[L]}</a></div></div></footer>'''
+<main>{body}</main><footer class="site"><div class="in"><div><b>{NAME}</b><br>{t("General dentist, Şişli, Istanbul","Genel diş hekimi, Şişli, İstanbul")[L]}</div><div>{t("English, Hindi, Urdu, Turkish","İngilizce, Hintçe, Urduca, Türkçe")[L]}<br><a href="{wal(L)}" target="_blank" rel="noopener">{t("Contact on WhatsApp","WhatsApp'tan iletişim")[L]}</a><br><a href="tel:+{PHONE}">{PHONE_SHOW}</a></div><div><a href="{u("languages",L)}">{t("Hindi and Urdu speaking dentist","Hintçe ve Urduca konuşan diş hekimi")[L]}</a><br><a href="{u("problems",L)}">{t("Common dental problems","Sık görülen diş sorunları")[L]}</a><br><a href="{u("privacy",L)}">{t("Privacy notice","KVKK aydınlatma metni")[L]}</a></div></div></footer>'''
 
 def ld(key, L, title, desc):
     url = SITE + PATHS[key][L]; pid = SITE + "/#taha"
     person = {"@type": "Person", "@id": pid, "name": "Taha Sıddıkuı", "honorificPrefix": "Dr", "alternateName": ["Taha Siddikui", "Dr Taha Siddikui"], "jobTitle": "Dentist", "url": SITE + "/",
       "knowsLanguage": ["en", "hi", "ur", "tr"], "alumniOf": {"@type": "CollegeOrUniversity", "name": "Ramaiah University of Applied Sciences", "address": "Bengaluru, India"},
       "workLocation": {"@type": "Place", "address": {"@type": "PostalAddress", "addressLocality": "Şişli", "addressRegion": "İstanbul", "addressCountry": "TR"}}}
-    g = [person]
+    person["telephone"] = "+" + PHONE
+    if SAME_AS: person["sameAs"] = SAME_AS
+    dentist = {"@type": "Dentist", "@id": SITE + "/#dentist", "name": NAME, "url": SITE + "/", "telephone": "+" + PHONE,
+      "description": "Indian-trained general dentist in Şişli, Istanbul, seeing patients in English, Hindi, Urdu and Turkish. Appointments are booked on WhatsApp.",
+      "image": SITE + "/share.png", "logo": SITE + "/icon.svg",
+      "address": {"@type": "PostalAddress", "addressLocality": "Şişli", "addressRegion": "İstanbul", "addressCountry": "TR"},
+      "areaServed": {"@type": "City", "name": "Istanbul"}, "availableLanguage": ["English", "Hindi", "Urdu", "Turkish"],
+      "contactPoint": {"@type": "ContactPoint", "telephone": "+" + PHONE, "contactType": "appointments", "availableLanguage": ["English", "Hindi", "Urdu", "Turkish"], "url": wal(L)},
+      "employee": {"@id": pid}}
+    if SAME_AS: dentist["sameAs"] = SAME_AS
+    person["worksFor"] = {"@id": SITE + "/#dentist"}
+    g = [person, dentist]
     if key == "home": g.append({"@type": "WebSite", "url": SITE + "/", "name": NAME, "inLanguage": ["en", "tr"]})
     if key == "about": g.append({"@type": "ProfilePage", "url": url, "mainEntity": {"@id": pid}})
     if key == "languages": g.append({"@type": "FAQPage", "inLanguage": L, "mainEntity": [{"@type": "Question", "name": q[L], "acceptedAnswer": {"@type": "Answer", "text": a[L]}} for q, a in LANG_FAQ]})
@@ -152,11 +164,102 @@ def ld(key, L, title, desc):
         g.append({"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Blog", "item": SITE + PATHS["blog"][L]}, {"@type": "ListItem", "position": 2, "name": title.split(" | ")[0], "item": url}]})
     return json.dumps({"@context": "https://schema.org", "@graph": g}, ensure_ascii=False).replace("</", "<\\/")
 
+class _MD(HTMLParser):
+    SKIP = {"svg", "script", "style", "button", "noscript"}
+    def __init__(self):
+        super().__init__(); self.out, self.skip, self.href, self.atext, self.cur, self.nav, self.page = [], 0, None, "", "", 0, SITE
+    def flush(self, prefix=""):
+        t_ = " ".join(self.cur.split())
+        if t_: self.out.append(prefix + t_)
+        self.cur = ""
+    def handle_starttag(self, tag, a):
+        a = dict(a)
+        if tag in self.SKIP: self.skip += 1; return
+        if self.skip: return
+        if tag in ("h1", "h2", "h3", "p", "li", "summary", "dt", "dd", "div", "section", "details", "ul", "article", "aside", "header"): self.flush(getattr(self, "pre", ""))
+        self.pre = {"h1": "# ", "h2": "## ", "h3": "### ", "summary": "### ", "li": "- ", "dt": "**", "dd": ""}.get(tag, "")
+        if tag == "nav": self.flush(self.pre); self.nav += 1
+        if tag == "a": self.href, self.atext = a.get("href", ""), ""
+        if tag == "br": self.cur += " "
+    def handle_endtag(self, tag):
+        if tag in self.SKIP: self.skip -= 1; return
+        if self.skip: return
+        if tag == "a" and self.href is not None:
+            h = self.href if self.href.startswith(("http", "tel:", "mailto:")) else (self.page + self.href if self.href.startswith("#") else SITE + self.href)
+            self.cur += f"[{' '.join(self.atext.split())}]({h})"; self.href = None
+            if self.nav: self.flush("- ")
+            return
+        if tag == "nav": self.nav -= 1
+        if tag == "dt": self.cur += "**"
+        if tag in ("h1", "h2", "h3", "p", "li", "summary", "dt", "dd"): self.flush(self.pre); self.pre = ""
+    def handle_data(self, d):
+        if self.skip: return
+        if self.href is not None: self.atext += d
+        else: self.cur += d
+
+def tomd(body, page=SITE):
+    p = _MD(); p.pre = ""; p.page = page; p.feed(body); p.flush(p.pre)
+    out = []
+    for line in p.out:
+        if line.startswith(("#", "**")) and out and out[-1] != "": out.append("")
+        out.append(line)
+        if line.startswith("#"): out.append("")
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(x if not (x and not x.startswith(("-", "#"))) else x + ("" if x.startswith(("-", "#")) else "\n") for x in out)).strip() + "\n"
+
+def llms():
+    md_url = lambda k, L: SITE + PATHS[k][L] + "index.md"
+    by = {(k, L): (ti, d) for k, L, ti, d in mdl}
+    r = [f"# {NAME}", "", "> Indian-trained general dentist in Şişli, Istanbul (Türkiye). Sees patients in English, Hindi, Urdu and Turkish. Appointments are booked on WhatsApp.", "",
+         f"- Profession: dentist (general dentistry), studied in Bengaluru, India (Ramaiah University of Applied Sciences), fellowship in implantology",
+         f"- Location: Şişli, Istanbul, Türkiye",
+         f"- Languages: English, Hindi, Urdu, Turkish",
+         f"- Book an appointment: WhatsApp {PHONE_SHOW} ({wa('Hello')})",
+         f"- Website languages: English and Turkish; every page has a Markdown version at index.md", ""]
+    def sec(h, keys, L):
+        r.append(f"## {h}"); r.append("")
+        for k in keys:
+            ti, d = by[(k, L)]; r.append(f"- [{ti}]({md_url(k, L)}): {d}")
+        r.append("")
+    main = ["home", "dentistry", "about", "languages", "problems", "blog"]
+    sec("Main pages", main, "en")
+    sec("Blog posts", ["post-" + p["id"] for p in POSTS], "en")
+    sec("Türkçe sayfalar", main + ["post-" + p["id"] for p in POSTS], "tr")
+    r.append("## Optional"); r.append("")
+    ti, d = by[("privacy", "en")]; r.append(f"- [{ti}]({md_url('privacy', 'en')}): {d}")
+    r.append(f"- [Sitemap]({SITE}/sitemap.xml): all pages with English and Turkish alternates")
+    return "\n".join(r) + "\n"
+
+HTACCESS = """# Served by Apache/LiteSpeed hosting (Hostinger)
+ErrorDocument 404 /404.html
+<IfModule mod_mime.c>
+  AddType "text/markdown; charset=utf-8" .md
+  AddType "text/plain; charset=utf-8" .txt
+</IfModule>
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  <FilesMatch "\\.html$">
+    Header add Link "</llms.txt>; rel=\\"describedby\\"; type=\\"text/plain\\""
+    Header add Link "<index.md>; rel=\\"alternate\\"; type=\\"text/markdown\\""
+    Header append Vary "Accept"
+  </FilesMatch>
+</IfModule>
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Agents that ask for Markdown get the page's index.md
+  RewriteCond %{HTTP:Accept} text/markdown [NC]
+  RewriteCond %{REQUEST_URI} /$
+  RewriteCond %{DOCUMENT_ROOT}%{REQUEST_URI}index.md -f
+  RewriteRule ^(.*)$ /$1index.md [L]
+</IfModule>
+"""
+
 def write(path, s):
     os.makedirs(os.path.dirname(path), exist_ok=True); open(path, "w", encoding="utf8").write(s)
 
 shutil.rmtree(OUT, ignore_errors=True); os.makedirs(OUT)
-smap = []
+smap, mdl = [], []
+TODAY = datetime.date.today().isoformat()
 for L in ("en", "tr"):
     for key, title, desc, body in pages(L):
         url = SITE + PATHS[key][L]; hide = False
@@ -167,12 +270,16 @@ for L in ("en", "tr"):
 <meta property="og:type" content="{"article" if key.startswith("post-") else "website"}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/share.png"><meta property="og:locale" content="{"en_GB" if L == "en" else "tr_TR"}"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">{FONTS}<link rel="stylesheet" href="/style.css"><script type="application/ld+json">{ld(key, L, title, desc)}</script></head><body>
 {shell(key, L, body)}{OPENJS if key in ("dentistry", "problems") else ""}{"<script>{" + SLIDEJS + "}</script>" if key == "home" else ""}</body></html>''')
+        write(OUT + PATHS[key][L] + "index.md", f"# {title}\n\n> {desc}\n\nCanonical: {url}\n\n" + tomd(body, url))
+        mdl.append((key, L, title.split(" | ")[0], desc))
         if not hide:
-            smap.append(f'<url><loc>{url}</loc><lastmod>{DATE}</lastmod><xhtml:link rel="alternate" hreflang="en" href="{SITE}{PATHS[key]["en"]}"/><xhtml:link rel="alternate" hreflang="tr" href="{SITE}{PATHS[key]["tr"]}"/></url>')
+            smap.append(f'<url><loc>{url}</loc><lastmod>{TODAY}</lastmod><xhtml:link rel="alternate" hreflang="en" href="{SITE}{PATHS[key]["en"]}"/><xhtml:link rel="alternate" hreflang="tr" href="{SITE}{PATHS[key]["tr"]}"/></url>')
 write(OUT + "/style.css", CSS)
 if os.path.exists(ROOT + "/share.png"): shutil.copy(ROOT + "/share.png", OUT)
 write(OUT + "/sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(smap) + "\n</urlset>\n")
-write(OUT + "/robots.txt", f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
+write(OUT + "/robots.txt", f"# Content signals: https://contentsignals.org/\nUser-agent: *\nContent-Signal: search=yes, ai-input=yes, ai-train=yes\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
+write(OUT + "/llms.txt", llms())
+write(OUT + "/.htaccess", HTACCESS)
 write(OUT + "/icon.svg", '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#1e3163"/><path d="M20 14c-8 0-10 9-7 17 2 6 3 19 8 19s4-13 11-13 6 13 11 13 6-13 8-19c3-8 1-17-7-17-5 0-7 3-12 3s-7-3-12-3z" fill="#fff"/></svg>')
 write(OUT + "/404.html", f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found</title><meta name="robots" content="noindex">{FONTS}<link rel="stylesheet" href="/style.css"></head><body>' + shell("home", "en", simple("This page does not exist", '<p><a href="/">Go to the home page</a> or <a href="/tr/">Türkçe ana sayfa</a>.</p>')) + "</body></html>")
 write(OUT + "/netlify.toml", '[build]\n  publish = "."\n[[headers]]\n  for = "/*"\n  [headers.values]\n    X-Content-Type-Options = "nosniff"\n    Referrer-Policy = "strict-origin-when-cross-origin"\n')

@@ -12,7 +12,7 @@ A personal website for a dentist who sees patients in Şişli, Istanbul. Patient
 ## 2. Technical
 - Static multi-page HTML and CSS, no framework. Keep words in one content file and generate the pages with a small script, so edits are easy. Output goes to `site/`.
 - Every page exists in English and Turkish, each at its own URL. JavaScript only for the home slider and for opening a treatment box from a link.
-- Host on Netlify. Keep the site URL in one setting (currently https://drtahasiddikui.netlify.app) so it can change when I buy a domain. Do not publish until I say so.
+- Live at https://drtahasiddikui.com (Hostinger, updated from GitHub). Keep the site URL in one setting (SITE in content.py). Do not publish until I say so.
 - Must work at 360 px wide with no sideways scrolling, have visible keyboard focus, 44 px tap targets, and respect reduced motion.
 
 ## 3. Pages

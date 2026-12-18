@@ -2,7 +2,8 @@
 NAME = "Dr Taha Sıddıkuı"
 PHONE_SHOW = "+90 546 908 54 74"
 PHONE = "905469085474"
-SITE = "https://drtahasiddikui.netlify.app"   # change when the domain is bought
+SITE = "https://drtahasiddikui.com"
+SAME_AS = []   # links to your public profiles (Google Business, Instagram, LinkedIn...)
 DATE = "2026-12-08"
 
 def t(en, tr): return {"en": en, "tr": tr}
