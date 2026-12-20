@@ -6,6 +6,8 @@ Canonical: https://drtahasiddikui.com/about/
 
 # About Dr Taha Sıddıkuı
 
+Dr Taha Sıddıkuı, dentist in Şişli, Istanbul
+
 I'm a dentist in Istanbul, currently practising in Şişli. I see patients from all over the world, and many of them are from India, Pakistan and the wider South Asian community.
 
 ## Where I trained

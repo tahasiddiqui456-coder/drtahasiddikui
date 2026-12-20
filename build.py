@@ -66,7 +66,7 @@ def dentistry(L):
 
 def about(L):
     f = "".join(f"<div><dt>{e(a[L])}</dt><dd>{e(b[L])}</dd></div>" for a, b in ABOUT_FACTS)
-    return f'''<section class="band top"><div class="in"><h1>{t("About Dr Taha Sıddıkuı","Dr Taha Sıddıkuı hakkında")[L]}</h1></div></section>
+    return f'''<section class="band top"><div class="in me"><figure class="photo"><img src="/{FACE}" width="400" height="400" alt="{t("Dr Taha Sıddıkuı, dentist in Şişli, Istanbul","Dr Taha Sıddıkuı, Şişli, İstanbul'da diş hekimi")[L]}"></figure><div><h1>{t("About Dr Taha Sıddıkuı","Dr Taha Sıddıkuı hakkında")[L]}</h1><p class="lede">{t("Dr Taha Sıddıkuı, dentist in Şişli, Istanbul","Dr Taha Sıddıkuı, Şişli, İstanbul'da diş hekimi")[L]}</p></div></div></section>
 <section class="band"><div class="in two rev"><div class="prose">{md(ABOUT[L])}</div><dl class="facts">{f}</dl></div></section>{cta(L)}'''
 
 def languages(L):
@@ -138,6 +138,7 @@ def pages(L):
     for p in POSTS: P.append(("post-" + p["id"], p["q"][L] + (" | Dr Taha" if len(p["q"][L]) < 58 else ""), p["d"][L], post(p, L)))
     return P
 
+PHOTO = "dr-taha-siddikui.jpg"; FACE = "dr-taha-siddikui-face.jpg"   # round head-and-shoulders crop shown beside the About heading   # portrait on the About page and in the structured data
 CSS = open(ROOT + "/style.css", encoding="utf8").read()
 import hashlib; CSSV = hashlib.md5(CSS.encode()).hexdigest()[:8]   # changes whenever the styling changes, so browsers fetch the new file
 FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Noto+Nastaliq+Urdu:wght@400;600&family=Playfair+Display:wght@500;600&family=Tiro+Devanagari+Hindi&display=swap">'
@@ -155,6 +156,7 @@ def shell(key, L, body):
 def ld(key, L, title, desc):
     url = SITE + PATHS[key][L]; pid = SITE + "/#taha"
     person = {"@type": "Person", "@id": pid, "name": "Taha Sıddıkuı", "honorificPrefix": "Dr", "alternateName": ["Taha Siddikui", "Dr Taha Siddikui"], "jobTitle": "Dentist", "url": SITE + "/",
+      "image": {"@type": "ImageObject", "@id": SITE + "/#photo", "url": SITE + "/" + PHOTO, "contentUrl": SITE + "/" + PHOTO, "width": 720, "height": 1080, "caption": "Dr Taha Sıddıkuı, dentist in Şişli, Istanbul"},
       "knowsLanguage": ["en", "hi", "ur", "tr"], "alumniOf": {"@type": "CollegeOrUniversity", "name": "Ramaiah University of Applied Sciences", "address": "Bengaluru, India"},
       "workLocation": {"@type": "Place", "address": {"@type": "PostalAddress", "addressLocality": "Şişli", "addressRegion": "İstanbul", "addressCountry": "TR"}}}
     person["telephone"] = "+" + PHONE
@@ -285,16 +287,17 @@ for L in ("en", "tr"):
         write(OUT + PATHS[key][L] + "index.html", f'''<!DOCTYPE html>
 <html lang="{L}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">{'<meta name="robots" content="noindex">' if hide else f'<link rel="canonical" href="{url}">{alt}'}
-<meta property="og:type" content="{"article" if key.startswith("post-") else "website"}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/share.png"><meta property="og:locale" content="{"en_GB" if L == "en" else "tr_TR"}"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="{"article" if key.startswith("post-") else "website"}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/{PHOTO if key == "about" else "share.png"}"><meta property="og:locale" content="{"en_GB" if L == "en" else "tr_TR"}"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">{FONTS}<link rel="stylesheet" href="/style.css?v={CSSV}"><script type="application/ld+json">{ld(key, L, title, desc)}</script></head><body>
 {shell(key, L, body)}{OPENJS if key in ("dentistry", "problems") else ""}{"<script>{" + SLIDEJS + "}</script>" if key == "home" else ""}</body></html>''')
         write(OUT + PATHS[key][L] + "index.md", f"# {title}\n\n> {desc}\n\nCanonical: {url}\n\n" + tomd(body, url))
         mdl.append((key, L, title.split(" | ")[0], desc))
         if not hide:
-            smap.append(f'<url><loc>{url}</loc><lastmod>{TODAY}</lastmod><xhtml:link rel="alternate" hreflang="en" href="{SITE}{PATHS[key]["en"]}"/><xhtml:link rel="alternate" hreflang="tr" href="{SITE}{PATHS[key]["tr"]}"/></url>')
+            smap.append(f'<url><loc>{url}</loc><lastmod>{TODAY}</lastmod><xhtml:link rel="alternate" hreflang="en" href="{SITE}{PATHS[key]["en"]}"/><xhtml:link rel="alternate" hreflang="tr" href="{SITE}{PATHS[key]["tr"]}"/>' + (f'<image:image><image:loc>{SITE}/{PHOTO}</image:loc></image:image>' if key == "about" else "") + '</url>')
 write(OUT + "/style.css", CSS)
 if os.path.exists(ROOT + "/share.png"): shutil.copy(ROOT + "/share.png", OUT)
-write(OUT + "/sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(smap) + "\n</urlset>\n")
+shutil.copy(ROOT + "/" + PHOTO, OUT); shutil.copy(ROOT + "/" + FACE, OUT)
+write(OUT + "/sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + "\n".join(smap) + "\n</urlset>\n")
 write(OUT + "/robots.txt", f"# Content signals: https://contentsignals.org/\nUser-agent: *\nContent-Signal: search=yes, ai-input=yes, ai-train=yes\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
 write(OUT + "/llms.txt", llms())
 # Google Search Console ownership file: keep it, or the site stops being verified

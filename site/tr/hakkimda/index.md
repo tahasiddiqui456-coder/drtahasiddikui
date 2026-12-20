@@ -6,6 +6,8 @@ Canonical: https://drtahasiddikui.com/tr/hakkimda/
 
 # Dr Taha Sıddıkuı hakkında
 
+Dr Taha Sıddıkuı, Şişli, İstanbul'da diş hekimi
+
 İstanbul'da diş hekimiyim ve şu anda Şişli'de çalışıyorum. Dünyanın dört bir yanından hasta görüyorum; bunların birçoğu Hindistan, Pakistan ve daha geniş Güney Asya topluluğundan geliyor.
 
 ## Eğitimim
