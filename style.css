@@ -188,3 +188,28 @@ header.site .in{column-gap:8px}
 .photo{margin:0;flex:none;width:clamp(110px,14vw,180px)}
 .photo img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:50% 50%;border-radius:50%;background:#fff;box-shadow:0 0 0 1px var(--line)}
 @media (max-width:600px){.me{gap:16px}.photo{width:clamp(76px,24vw,110px)}}
+/* Plans */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.plan{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:8px;padding:24px;background:#fff;scroll-margin-top:16px}
+.plan.top{border:2px solid var(--act);padding:23px}
+.ph{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;min-height:36px}
+.plan h3{font-size:clamp(24px,2.4vw,28px);margin:0}
+.plan .tag{font-family:Figtree,system-ui,sans-serif;background:var(--act);color:#fff;font-size:14px;font-weight:600;line-height:1.2;border-radius:999px;padding:6px 12px}
+.each{margin:10px 0 8px;color:var(--sub);font-size:15px}
+.plan ul{list-style:none;margin:0 0 20px;padding:0}
+.plan li{position:relative;text-wrap:balance;padding:5px 0 5px 28px;line-height:1.4}
+.plan li::before{content:"";position:absolute;left:4px;top:9px;width:6px;height:12px;border:solid var(--act);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.plan table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums;margin:auto 0 0}
+.plan caption{text-align:left;color:var(--sub);font-size:14px;padding-bottom:6px}
+.plan th,.plan td{text-align:right;padding:10px 0 10px 6px;border-top:1px solid var(--line);font-weight:400;vertical-align:top}
+.plan th:first-child{text-align:left;padding-left:0}
+.plan thead th{border-top:0;color:var(--sub);font-size:14px}
+.plan td s{color:var(--sub)}
+.plan td span{white-space:nowrap}
+.from{margin:auto 0 0}
+.from b{font-size:22px}
+.pa{margin:18px 0 0}
+.plan .pa:nth-last-child(1):nth-child(4){margin-top:auto}
+.plans+.note{margin-top:24px}
+@media(max-width:960px){.plans{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){header nav{gap:22px}.plan{padding:20px}.plan.top{padding:19px}}

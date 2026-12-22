@@ -4,6 +4,7 @@ from urllib.parse import quote
 from content import *
 import extra, art; extra.apply(POSTS)
 from problems import PROBLEMS
+from plans import PLANS, SHOW_SAVINGS
 ROOT = os.path.dirname(os.path.abspath(__file__)); OUT = ROOT + "/site"; PRE = ROOT + "/preview"
 e = html.escape
 PREVIEW = False
@@ -11,10 +12,13 @@ PREVIEW = False
 PATHS = {
  "home": t("/", "/tr/"), "dentistry": t("/general-dentistry/", "/tr/genel-dis-hekimligi/"),
  "about": t("/about/", "/tr/hakkimda/"), "languages": t("/hindi-urdu-speaking-dentist-istanbul/", "/tr/hintce-urduca-konusan-dis-hekimi-istanbul/"),
- "blog": t("/blog/", "/tr/blog/"), "problems": t("/dental-problems/", "/tr/dis-sorunlari/"), "contact": t("/contact/", "/tr/iletisim/"), "privacy": t("/privacy/", "/tr/gizlilik/")}
+ "blog": t("/blog/", "/tr/blog/"), "problems": t("/dental-problems/", "/tr/dis-sorunlari/"), "plans": t("/plans/", "/tr/"), "contact": t("/contact/", "/tr/iletisim/"), "privacy": t("/privacy/", "/tr/gizlilik/")}
 for p in POSTS: PATHS["post-" + p["id"]] = t(f"/blog/{p['slug']['en']}/", f"/tr/blog/{p['slug']['tr']}/")
 
+EN_ONLY = {"plans"}   # pages with no Turkish version; their TR switch goes to the Turkish home page
+
 def u(key, L, anchor=""):
+    if L == "tr" and key in EN_ONLY: key = "home"
     if PREVIEW: return f"#{L}-{anchor or key}"
     return PATHS[key][L] + (f"#{anchor}" if anchor else "")
 def aid(a, L): return f"{L}-{a}" if PREVIEW else a
@@ -50,6 +54,36 @@ def cta(L):
 def group(L):
     return f'''<section class="band"><div class="in"><div class="join"><div><h2>{t("Join Daat ki Baat on WhatsApp","WhatsApp'ta Daat ki Baat grubuna katılın")[L]}</h2><p>{t("Daat ki Baat is my WhatsApp group. I keep posting dental facts and tips there, and I answer your questions. It's free, and you can leave at any time.","Daat ki Baat, WhatsApp grubum. Orada diş sağlığıyla ilgili bilgiler ve ipuçları paylaşıyor, sorularınızı yanıtlıyorum. Katılmak ücretsizdir ve istediğiniz zaman ayrılabilirsiniz.")[L]}</p><p class="small">{t("Other members of the group can see your phone number.","Gruptaki diğer üyeler telefon numaranızı görebilir.")[L]}</p></div><p class="acts"><a class="btn" href="{GROUP}" target="_blank" rel="noopener">{t("Join the group","Gruba katılın")[L]}</a></p></div></div></section>'''
 
+def pct(n, L): return f"{n}%" if L == "en" else f"%{n}"
+
+def plancards(L, full):
+    out = []
+    for p in PLANS:
+        n = p["name"][L]; items = [x[L] for x in p["items"]]
+        if SHOW_SAVINGS: items.append(t(f"{p['off']}% off any other treatment", f"Diğer tedavilerde %{p['off']} indirim")[L])
+        tag = f'<span class="tag">{e(p["tag"][L])}</span>' if p["tag"] else ""
+        li = "".join(f"<li>{e(x)}</li>" for x in items)
+        price = ""
+        if SHOW_SAVINGS and full:
+            rows = "".join(f'<tr><th scope="row">{k}</th><td><b>{pct(x, L)}</b></td></tr>' for k, x in enumerate(p["saves"], 1))
+            price = f'''<table><caption>{t("Saving compared with normal prices","Normal fiyatlara göre kazanç")[L]}</caption><thead><tr><th scope="col">{t("People","Kişi")[L]}</th><th scope="col">{t("You save","Kazancınız")[L]}</th></tr></thead><tbody>{rows}</tbody></table>'''
+        elif SHOW_SAVINGS:
+            x, y = pct(p["saves"][0], L), pct(p["saves"][-1], L)
+            price = t(f'<p class="from"><b>Save {x}</b> for one person, {y} for five</p>', f'<p class="from"><b>{x} kazanç</b> bir kişi için, beş kişi için {y}</p>')[L]
+        msg = t(f"Hello, I'd like to ask about the {n} plan.", f"Merhaba, {n} planı hakkında bilgi almak istiyorum.")[L]
+        act = f'<a class="btn" href="{wa(msg)}" target="_blank" rel="noopener">{t(f"Ask about {n}", f"{n} planını sorun")[L]}</a>' if full else f'<a href="{u("plans", L, aid("plan-" + p["id"], L))}">{t(f"See the {n} plan", f"{n} planını inceleyin")[L]}</a>'
+        h = "h2" if full else "h3"
+        ident = f' id="{aid("plan-" + p["id"], L)}"' if full else ""
+        out.append(f'<article class="plan{" top" if p["tag"] else ""}"{ident}><div class="ph"><{h}>{n}</{h}>{tag}</div><p class="each">{t("Each person gets","Kişi başı")[L]}</p><ul>{li}</ul>{price}<p class="pa">{act}</p></article>')
+    return f'<div class="plans">{"".join(out)}</div>'
+
+def planband(L):
+    return f'''<section class="band"><div class="in"><div class="head"><h2>{t("Discover plans","Planları keşfedin")[L]}</h2><p><a href="{u("plans",L)}">{t("Compare all plans","Tüm planları karşılaştırın")[L]}</a></p></div>{plancards(L, False)}</div></section>'''
+
+def plans(L):
+    return f'''<section class="band top"><div class="in"><h1>{t("Discover plans","Planları keşfedin")[L]}</h1><p class="lede">{t("Three plans for one person or up to five people. Each person gets everything listed in the plan.","Bir kişiden beş kişiye kadar üç plan. Planda yazan her şey kişi başınadır.")[L]}</p></div></section>
+<section class="band"><div class="in">{plancards(L, True)}<p class="note">{t("Which treatment you need is decided after an examination.","Hangi tedaviye ihtiyacınız olduğuna muayeneden sonra karar verilir.")[L]}</p></div></section>{cta(L)}'''
+
 def home(L):
     bl = "".join(f'<li><a href="{u("post-"+p["id"],L)}">{e(p["q"][L])}</a></li>' for p in POSTS[:4])
     return f'''<section class="slider" aria-roledescription="carousel" aria-label="{t("Highlights","Öne çıkanlar")[L]}"><div class="track" tabindex="0">
@@ -58,7 +92,7 @@ def home(L):
 <div class="ctl"><button type="button" data-d="-1" aria-label="{t("Previous slide","Önceki")[L]}"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span class="dots"><i class="on"></i><i></i></span><button type="button" data-d="1" aria-label="{t("Next slide","Sonraki")[L]}"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></section>
 <section class="band"><div class="in two"><h2>{NAME}</h2><div><p class="lede">{t("A dentist in Istanbul, with an emphasis on careful diagnosis and clear treatment planning. Each first visit begins with a thorough examination, followed by a discussion of the options suited to your needs. Consultations are available in English, Hindi, Urdu and Turkish.","İstanbul'da bir diş hekimi; özenli tanıya ve anlaşılır tedavi planlamasına önem veriyor. İlk randevu kapsamlı bir muayeneyle başlar, ardından ihtiyaçlarınıza uygun seçenekler birlikte değerlendirilir. Görüşmeler Türkçe, İngilizce, Hintçe ve Urduca yapılabilir.")[L]}</p><p><a href="{u("about",L)}">{t("More about me","Hakkımda daha fazlası")[L]}</a></p></div></div></section>
 <section class="band soft"><div class="in"><div class="head"><h2>{t("Treatments","Tedaviler")[L]}</h2><p>{t("Tap a treatment to read about it.","Okumak için bir tedaviye dokunun.")[L]}</p></div>{boxes(L, False)}</div></section>
-<section class="band"><div class="in"><div class="head"><h2>{t("Questions patients ask","Hastaların sorduğu sorular")[L]}</h2><p><a href="{u("blog",L)}">{t("All questions","Tüm sorular")[L]}</a></p></div><ul class="qs">{bl}</ul></div></section>{group(L)}{cta(L)}'''
+{planband(L) if L == "en" else ""}<section class="band{" soft" if L == "en" else ""}"><div class="in"><div class="head"><h2>{t("Questions patients ask","Hastaların sorduğu sorular")[L]}</h2><p><a href="{u("blog",L)}">{t("All questions","Tüm sorular")[L]}</a></p></div><ul class="qs">{bl}</ul></div></section>{group(L)}{cta(L)}'''
 
 def dentistry(L):
     return f'''<section class="band top"><div class="in"><h1>{t("General dentistry in Şişli, Istanbul","Şişli, İstanbul'da genel diş hekimliği")[L]}</h1><p class="lede">{t("Every treatment starts with an examination. What suits you depends on what we find, so use this page as a guide, not a diagnosis.","Her tedavi muayeneyle başlar. Size neyin uygun olduğu bulgulara bağlıdır; bu sayfa bir tanı değil, yol göstericidir.")[L]}</p></div></section>
@@ -132,11 +166,13 @@ def pages(L):
       t("Short, clear answers to the dental questions patients really ask, from toothache that vanishes to whether cleaning loosens teeth.", "Kendiliğinden geçen diş ağrısından temizliğin dişleri sallayıp sallamadığına, hastaların gerçekten sorduğu sorulara kısa cevaplar.")[L], blog(L)),
      ("problems", t("Common Dental Problems Answered | Dr Taha Sıddıkuı", "Sık Görülen Diş Sorunları ve Cevapları | Dr Taha")[L],
       t("Toothache, a broken tooth, bleeding gums, wisdom teeth and more: 200 questions patients ask, answered simply by a dentist in Şişli, Istanbul.", "Diş ağrısı, kırık diş, kanayan diş eti, yirmilik dişler ve daha fazlası: hastaların sorduğu 200 soruya Şişli'deki bir diş hekiminden sade cevaplar.")[L], problems(L)),
+     ("plans", t("Dental Plans in Şişli, Istanbul | Dr Taha Sıddıkuı", "Diş Tedavi Planları, Şişli | Dr Taha Sıddıkuı")[L],
+      t("Compare the Regular, Gold and Premium dental plans for one to five people: cleaning, fillings or root canal, check-ups, X-rays and more.", "Bir ila beş kişilik Regular, Gold ve Premium planlarını karşılaştırın: temizlik, dolgu veya kanal tedavisi, muayene, röntgen ve daha fazlası.")[L], plans(L)),
      ("contact", t("Contact Dr Taha Sıddıkuı | Dentist in Şişli, Istanbul", "İletişim | Dr Taha Sıddıkuı, Şişli Diş Hekimi")[L],
       t("Book an appointment on WhatsApp in English, Hindi, Urdu or Turkish. General dentist in Şişli, Istanbul.", "İngilizce, Hintçe, Urduca veya Türkçe olarak WhatsApp'tan randevu alın. Şişli, İstanbul'da genel diş hekimi.")[L], contact(L)),
      ("privacy", t("Privacy Notice | Dr Taha Sıddıkuı", "KVKK Aydınlatma Metni | Dr Taha Sıddıkuı")[L], t("How appointment messages sent from this website are handled.", "Bu siteden gönderilen randevu mesajlarının nasıl işlendiği.")[L], simple(t("Privacy notice", "KVKK aydınlatma metni")[L], md(PRIVACY[L])))]
     for p in POSTS: P.append(("post-" + p["id"], p["q"][L] + (" | Dr Taha" if len(p["q"][L]) < 58 else ""), p["d"][L], post(p, L)))
-    return P
+    return [x for x in P if L == "en" or x[0] not in EN_ONLY]
 
 PHOTO = "dr-taha-siddikui.jpg"; FACE = "dr-taha-siddikui-face.jpg"   # round head-and-shoulders crop shown beside the About heading   # portrait on the About page and in the structured data
 CSS = open(ROOT + "/style.css", encoding="utf8").read()
@@ -144,12 +180,12 @@ import hashlib; CSSV = hashlib.md5(CSS.encode()).hexdigest()[:8]   # changes whe
 FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Noto+Nastaliq+Urdu:wght@400;600&family=Playfair+Display:wght@500;600&family=Tiro+Devanagari+Hindi&display=swap">'
 SLIDEJS = "document.querySelectorAll('.slider').forEach(s=>{const k=s.querySelector('.track'),d=[...s.querySelectorAll('.dots i')],n=d.length,at=()=>Math.round(k.scrollLeft/(k.clientWidth||1)),go=i=>k.scrollTo({left:((i+n)%n)*k.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});k.addEventListener('scroll',()=>d.forEach((x,i)=>x.classList.toggle('on',i===at())));s.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>go(at()+ +b.dataset.d)));k.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();go(at()+(e.key==='ArrowRight'?1:-1))}})});"
 OPENJS = "<script>{const o=()=>{const d=document.getElementById(location.hash.slice(1));if(d&&d.tagName==='DETAILS')d.open=true};addEventListener('hashchange',o);o()}</script>"
-NAV = [("dentistry", t("Treatments", "Tedaviler")), ("about", t("About", "Hakkımda")), ("blog", t("Blog", "Blog"))]
+NAV = [("dentistry", t("Treatments", "Tedaviler")), ("plans", t("Plans", "Planlar")), ("about", t("About", "Hakkımda")), ("blog", t("Blog", "Blog"))]
 
 def shell(key, L, body):
     o = "tr" if L == "en" else "en"
     sec = "blog" if key.startswith("post-") or key == "problems" else key
-    nav = "".join(f'<a href="{u(k,L)}"{" aria-current=page" if k == sec else ""}>{n[L]}</a>' for k, n in NAV)
+    nav = "".join(f'<a href="{u(k,L)}"{" aria-current=page" if k == sec else ""}>{n[L]}</a>' for k, n in NAV if L == "en" or k not in EN_ONLY)
     return f'''<header class="site"><div class="in"><a class="brand" href="{u("home",L)}">{NAME}</a><nav aria-label="{t("Main","Ana menü")[L]}">{nav}</nav><span class="sw" role="group" aria-label="Language / Dil"><a href="{u(key,"en")}" lang="en" hreflang="en" title="English"{" aria-current=true" if L=="en" else ""}>EN</a><a href="{u(key,"tr")}" lang="tr" hreflang="tr" title="Türkçe"{" aria-current=true" if L=="tr" else ""}>TR</a></span></div></header>
 <main>{body}</main><footer class="site"><div class="in"><div><b>{NAME}</b><br>{t("General dentist, Şişli, Istanbul","Genel diş hekimi, Şişli, İstanbul")[L]}<br><a href="{SAME_AS[0]}" target="_blank" rel="noopener me">Instagram</a> · <a href="{SAME_AS[1]}" target="_blank" rel="noopener me">LinkedIn</a><br><a href="{GROUP}" target="_blank" rel="noopener">{t("WhatsApp group: Daat ki Baat","WhatsApp grubu: Daat ki Baat")[L]}</a></div><div>{t("English, Hindi, Urdu, Turkish","İngilizce, Hintçe, Urduca, Türkçe")[L]}<br><a href="{u("contact",L)}">{t("Contact","İletişim")[L]}</a><br><a href="tel:+{PHONE}">{PHONE_SHOW}</a></div><div><a href="{u("languages",L)}">{t("Hindi and Urdu speaking dentist","Hintçe ve Urduca konuşan diş hekimi")[L]}</a><br><a href="{u("problems",L)}">{t("Common dental problems","Sık görülen diş sorunları")[L]}</a><br><a href="{u("privacy",L)}">{t("Privacy notice","KVKK aydınlatma metni")[L]}</a></div></div></footer>'''
 
@@ -199,6 +235,7 @@ class _MD(HTMLParser):
         if tag == "nav": self.flush(self.pre); self.nav += 1
         if tag == "a": self.href, self.atext = a.get("href", ""), ""
         if tag == "br": self.cur += " "
+        if tag in ("tr", "table"): self.flush(self.pre); self.pre = "- " if tag == "tr" else ""
     def handle_endtag(self, tag):
         if tag in self.SKIP: self.skip -= 1; return
         if self.skip: return
@@ -209,6 +246,8 @@ class _MD(HTMLParser):
             return
         if tag == "nav": self.nav -= 1
         if tag == "dt": self.cur += "**"
+        if tag in ("th", "td"): self.cur += " | "
+        if tag in ("tr", "caption"): self.cur = self.cur.rstrip(" |"); self.flush(self.pre); self.pre = ""
         if tag in ("h1", "h2", "h3", "p", "li", "summary", "dt", "dd"): self.flush(self.pre); self.pre = ""
     def handle_data(self, d):
         if self.skip: return
@@ -240,10 +279,10 @@ def llms():
         for k in keys:
             ti, d = by[(k, L)]; r.append(f"- [{ti}]({md_url(k, L)}): {d}")
         r.append("")
-    main = ["home", "dentistry", "about", "languages", "problems", "blog", "contact"]
+    main = ["home", "dentistry", "plans", "about", "languages", "problems", "blog", "contact"]
     sec("Main pages", main, "en")
     sec("Blog posts", ["post-" + p["id"] for p in POSTS], "en")
-    sec("Türkçe sayfalar", main + ["post-" + p["id"] for p in POSTS], "tr")
+    sec("Türkçe sayfalar", [k for k in main if k not in EN_ONLY] + ["post-" + p["id"] for p in POSTS], "tr")
     r.append("## Optional"); r.append("")
     ti, d = by[("privacy", "en")]; r.append(f"- [{ti}]({md_url('privacy', 'en')}): {d}")
     r.append(f"- [Sitemap]({SITE}/sitemap.xml): all pages with English and Turkish alternates")
@@ -283,7 +322,7 @@ TODAY = datetime.date.today().isoformat()
 for L in ("en", "tr"):
     for key, title, desc, body in pages(L):
         url = SITE + PATHS[key][L]; hide = False
-        alt = "".join(f'<link rel="alternate" hreflang="{x}" href="{SITE}{PATHS[key][y]}">' for x, y in (("en", "en"), ("tr", "tr"), ("x-default", "en")))
+        alt = "".join(f'<link rel="alternate" hreflang="{x}" href="{SITE}{PATHS[key][y]}">' for x, y in (("en", "en"), ("tr", "tr"), ("x-default", "en")) if not (y == "tr" and key in EN_ONLY))
         write(OUT + PATHS[key][L] + "index.html", f'''<!DOCTYPE html>
 <html lang="{L}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">{'<meta name="robots" content="noindex">' if hide else f'<link rel="canonical" href="{url}">{alt}'}
@@ -293,7 +332,7 @@ for L in ("en", "tr"):
         write(OUT + PATHS[key][L] + "index.md", f"# {title}\n\n> {desc}\n\nCanonical: {url}\n\n" + tomd(body, url))
         mdl.append((key, L, title.split(" | ")[0], desc))
         if not hide:
-            smap.append(f'<url><loc>{url}</loc><lastmod>{TODAY}</lastmod><xhtml:link rel="alternate" hreflang="en" href="{SITE}{PATHS[key]["en"]}"/><xhtml:link rel="alternate" hreflang="tr" href="{SITE}{PATHS[key]["tr"]}"/>' + (f'<image:image><image:loc>{SITE}/{PHOTO}</image:loc></image:image>' if key == "about" else "") + '</url>')
+            smap.append(f'<url><loc>{url}</loc><lastmod>{TODAY}</lastmod><xhtml:link rel="alternate" hreflang="en" href="{SITE}{PATHS[key]["en"]}"/>' + ("" if key in EN_ONLY else f'<xhtml:link rel="alternate" hreflang="tr" href="{SITE}{PATHS[key]["tr"]}"/>') + (f'<image:image><image:loc>{SITE}/{PHOTO}</image:loc></image:image>' if key == "about" else "") + '</url>')
 write(OUT + "/style.css", CSS)
 if os.path.exists(ROOT + "/share.png"): shutil.copy(ROOT + "/share.png", OUT)
 shutil.copy(ROOT + "/" + PHOTO, OUT); shutil.copy(ROOT + "/" + FACE, OUT)

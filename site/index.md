@@ -74,6 +74,61 @@ A veneer is a thin layer, usually porcelain, bonded to the front of a tooth. Som
 
 A peroxide gel lightens the colour of natural teeth. It does not change fillings, crowns or veneers, so we plan for those first. Short-lived sensitivity is common.
 
+## Discover plans
+
+[Compare all plans](https://drtahasiddikui.com/plans/)
+
+### Regular
+
+Each person gets
+
+- 2 × scaling and polish
+- 2 fillings or 1 root canal
+- Unlimited consultations and check-ups
+- 1 panoramic X-ray (OPG)
+- X-rays when needed
+- 7% off any other treatment
+Save 37% for one person, 51% for five
+
+[See the Regular plan](https://drtahasiddikui.com/plans/#plan-regular)
+
+### Gold
+
+Each person gets
+
+- 2 × scaling and polish
+- 2 fillings or 1 root canal
+- In-office whitening
+- Desensitising treatment
+- Unlimited consultations and check-ups
+- 1 panoramic X-ray (OPG)
+- X-rays when needed
+- Same-day emergency visit
+- 10% off any other treatment
+Save 44% for one person, 56% for five
+
+[See the Gold plan](https://drtahasiddikui.com/plans/#plan-gold)
+
+### Premium
+
+Most complete
+
+Each person gets
+
+- 2 × scaling and polish
+- 4 fillings or 2 root canals
+- In-office whitening
+- Desensitising treatment
+- Unlimited consultations and check-ups
+- 1 panoramic X-ray (OPG)
+- X-rays when needed
+- Same-day emergency visit
+- Fluoride for children
+- 15% off any other treatment
+Save 47% for one person, 55% for five
+
+[See the Premium plan](https://drtahasiddikui.com/plans/#plan-premium)
+
 ## Questions patients ask
 
 [All questions](https://drtahasiddikui.com/blog/)
